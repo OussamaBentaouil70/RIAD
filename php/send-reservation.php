@@ -4,8 +4,10 @@
  *
  * Expects a JSON POST body: { name, email, phone, message, website }
  * (`website` is a honeypot field and must always arrive empty).
- * Sends a plain notification email to the business inbox and a styled
- * HTML confirmation email to the customer, via PHPMailer/SMTP.
+ * Sends three emails via PHPMailer/SMTP: the full lead notification to
+ * MAIL_TO (contact@), a styled confirmation to the customer, and a
+ * no-data-attached "sent" receipt back to MAIL_FROM (admin@, the
+ * sending mailbox) so it doesn't need to receive customer data itself.
  * Always responds with JSON: { success: bool, error?: string }.
  */
 
@@ -55,6 +57,10 @@ define('SMTP_PORT', (int) $_ENV['SMTP_PORT']);
 define('SMTP_SECURE', $_ENV['SMTP_SECURE']);
 define('SMTP_USERNAME', $_ENV['SMTP_USERNAME']);
 define('SMTP_PASSWORD', $_ENV['SMTP_PASSWORD']);
+// MAIL_FROM is the mailbox that authenticates and sends everything —
+// currently admin@ (owned long-term by the developer), independent of
+// MAIL_TO/contact@ which the client controls and may rotate the
+// password on later.
 define('MAIL_FROM', $_ENV['MAIL_FROM']);
 define('MAIL_FROM_NAME', $_ENV['MAIL_FROM_NAME']);
 define('MAIL_TO', $_ENV['MAIL_TO']);
@@ -101,7 +107,10 @@ if (!empty($errors)) {
     respond(400, ['success' => false, 'error' => 'Please check the following fields: ' . implode(', ', $errors) . '.']);
 }
 
-function send_mail(string $toEmail, string $toName, string $fromEmail, string $fromName, string $subject, string $html, ?string $replyTo = null, ?string $bcc = null): void
+/**
+ * @param array<int, array{0: string, 1: string}> $recipients [ [email, name], ... ]
+ */
+function send_mail(array $recipients, string $fromEmail, string $fromName, string $subject, string $html, string $plainBody, ?string $replyTo = null): void
 {
     $mail = new PHPMailer(true);
     $mail->isSMTP();
@@ -112,48 +121,65 @@ function send_mail(string $toEmail, string $toName, string $fromEmail, string $f
     $mail->SMTPSecure = SMTP_SECURE;
     $mail->Port = SMTP_PORT;
     $mail->CharSet = 'UTF-8';
+    // Suppress PHPMailer's default "X-Mailer: PHPMailer x.x.x" header —
+    // openly announcing script-generated mail is a well-known spam signal,
+    // and Hostinger's own inbound filter (mx1.hostinger.com) is now hard
+    // -rejecting this sender with 554 5.7.1.
+    $mail->XMailer = ' ';
 
     $mail->setFrom($fromEmail, $fromName);
-    $mail->addAddress($toEmail, $toName);
+    foreach ($recipients as [$toEmail, $toName]) {
+        $mail->addAddress($toEmail, $toName);
+    }
     if ($replyTo) {
         $mail->addReplyTo($replyTo);
-    }
-    if ($bcc && strcasecmp($bcc, $toEmail) !== 0) {
-        $mail->addBCC($bcc);
     }
 
     $mail->isHTML(true);
     $mail->Subject = $subject;
     $mail->Body = $html;
-    $mail->AltBody = strip_tags(str_replace(['<br>', '<br/>', '<br />'], "\n", $html));
+    // A hand-written plain-text part, not one derived from the HTML —
+    // a near-empty/garbled AltBody next to a rich HTML part is a known
+    // spam signal to filters (this is what got the notification email
+    // rejected by Hostinger's MailChannels filter: 554 5.7.1 Spam).
+    $mail->AltBody = $plainBody;
 
     $mail->send();
 }
 
 try {
-    // 1. Notify the business inbox. BCC the sending mailbox too — a
-    // safety net in case MAIL_TO isn't deliverable (e.g. the mailbox
-    // doesn't exist yet on the host), so leads still reach an inbox
-    // that's confirmed working since it's the one sending the mail.
+    // 1. Notify the business inbox — the full lead details go only to
+    // MAIL_TO (contact@). MAIL_FROM (admin@) is just the sending
+    // mailbox; it doesn't need a copy of customer data.
     send_mail(
-        MAIL_TO,
-        MAIL_TO_NAME,
+        [[MAIL_TO, MAIL_TO_NAME]],
         MAIL_FROM,
         MAIL_FROM_NAME,
-        'New reservation request from ' . $name,
+        'New website inquiry from ' . $name,
         render_notification_email($name, $email, $phone, $message),
+        render_notification_plaintext($name, $email, $phone, $message),
         $email,
-        MAIL_FROM,
     );
 
     // 2. Confirm to the customer.
     send_mail(
-        $email,
-        $name,
+        [[$email, $name]],
         MAIL_FROM,
         MAIL_FROM_NAME,
         'We received your request — ' . SITE_NAME,
         render_confirmation_email($name, $phone, $message),
+        render_confirmation_plaintext($name, $phone, $message),
+    );
+
+    // 3. A short receipt to the sending mailbox (admin@) confirming the
+    // lead went out — no customer data, just a heads-up that it was sent.
+    send_mail(
+        [[MAIL_FROM, MAIL_FROM_NAME]],
+        MAIL_FROM,
+        MAIL_FROM_NAME,
+        'Sent: new inquiry forwarded to ' . MAIL_TO,
+        render_sent_receipt_email($name, MAIL_TO),
+        render_sent_receipt_plaintext($name, MAIL_TO),
     );
 
     respond(200, ['success' => true]);

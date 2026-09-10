@@ -84,14 +84,21 @@ export default function ReservationForm({ variant = 'light', prefillMessage }: R
 
   return (
     <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-      {/* Honeypot — hidden from real visitors */}
+      {/* Honeypot — hidden from real visitors. Named/attributed to avoid
+          password managers (LastPass, Bitwarden, 1Password, Chrome/Edge)
+          autofilling it, which used to falsely trip the bot check for
+          real visitors and silently drop their submission. */}
       <input
         type="text"
-        name="website"
+        name="hp_company_url"
         value={website}
         onChange={(e) => setWebsite(e.target.value)}
         tabIndex={-1}
         autoComplete="off"
+        data-lpignore="true"
+        data-1p-ignore="true"
+        data-bwignore="true"
+        data-form-type="other"
         className="absolute left-[-9999px] top-auto w-px h-px overflow-hidden"
         aria-hidden="true"
       />
