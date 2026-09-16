@@ -1,5 +1,5 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import PhoneInput, { isValidPhoneNumber, type Value as PhoneValue } from 'react-phone-number-input';
+import PhoneInput, { isValidPhoneNumber, type Value as PhoneValue, type Country } from 'react-phone-number-input';
 import { waLink } from '../lib/whatsapp';
 
 type ReservationFormProps = {
@@ -10,6 +10,23 @@ type ReservationFormProps = {
 type Status = 'idle' | 'submitting' | 'success' | 'error';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FALLBACK_COUNTRY: Country = 'MA';
+
+// Cached across all ReservationForm instances on the page (hero + final
+// CTA both mount one) so the visitor's IP is only looked up once.
+let countryLookup: Promise<Country> | null = null;
+function detectVisitorCountry(): Promise<Country> {
+  if (!countryLookup) {
+    countryLookup = fetch('https://get.geojs.io/v1/ip/country.json', { signal: AbortSignal.timeout(4000) })
+      .then((res) => res.json())
+      .then((data) => {
+        const code = typeof data?.country === 'string' ? data.country.toUpperCase() : '';
+        return /^[A-Z]{2}$/.test(code) ? (code as Country) : FALLBACK_COUNTRY;
+      })
+      .catch(() => FALLBACK_COUNTRY);
+  }
+  return countryLookup;
+}
 
 export default function ReservationForm({ variant = 'light', prefillMessage }: ReservationFormProps) {
   const dark = variant === 'dark';
@@ -22,10 +39,22 @@ export default function ReservationForm({ variant = 'light', prefillMessage }: R
   const [status, setStatus] = useState<Status>('idle');
   const [errors, setErrors] = useState<{ name?: string; email?: string; phone?: string }>({});
   const [errorMessage, setErrorMessage] = useState('');
+  const [defaultCountry, setDefaultCountry] = useState<Country>(FALLBACK_COUNTRY);
 
   useEffect(() => {
     if (prefillMessage) setMessage(prefillMessage);
   }, [prefillMessage]);
+
+  useEffect(() => {
+    let cancelled = false;
+    detectVisitorCountry().then((country) => {
+      // Don't override a country the visitor may have already picked
+      // by starting to type their number while this was in flight.
+      if (!cancelled && !phone) setDefaultCountry(country);
+    });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function validate() {
     const next: typeof errors = {};
@@ -134,7 +163,7 @@ export default function ReservationForm({ variant = 'light', prefillMessage }: R
           id="rf_phone"
           className={phoneWrapperCls}
           international
-          defaultCountry="ES"
+          defaultCountry={defaultCountry}
           placeholder="Your phone number"
           value={phone}
           onChange={setPhone}

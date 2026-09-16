@@ -24,6 +24,7 @@ function render_confirmation_email(string $name, string $phone, string $message)
     $safeMessage = nl2br(e($message));
     $waLink = 'https://wa.me/' . WHATSAPP_NUMBER;
     $siteUrl = e(SITE_URL);
+    $safeSiteName = e(SITE_NAME);
 
     return <<<HTML
 <!doctype html>
@@ -31,7 +32,7 @@ function render_confirmation_email(string $name, string $phone, string $message)
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Thank you — Proposal Packages Barcelona</title>
+<title>Thank you — {$safeSiteName}</title>
 </head>
 <body style="margin:0; padding:0; background-color:#FFF9F6; font-family:Georgia, 'Times New Roman', serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFF9F6; padding:32px 16px;">
@@ -41,7 +42,7 @@ function render_confirmation_email(string $name, string $phone, string $message)
 
         <tr>
           <td style="background:linear-gradient(135deg,#E87DA0,#F9A8C4); padding:40px 32px; text-align:center;">
-            <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.85);">Proposal Packages Barcelona</p>
+            <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.85);">{$safeSiteName}</p>
             <h1 style="margin:12px 0 0; font-family:Georgia, 'Times New Roman', serif; font-weight:normal; font-size:30px; color:#ffffff;">Thank You, {$firstName}</h1>
           </td>
         </tr>
@@ -49,7 +50,7 @@ function render_confirmation_email(string $name, string $phone, string $message)
         <tr>
           <td style="padding:36px 32px 8px;">
             <p style="margin:0 0 18px; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:1.7; color:#3D2B34;">
-              Your reservation request has been received. We&rsquo;re so glad you&rsquo;re considering us to help plan your moment in Barcelona &mdash; our team will carefully review your message and reach out to confirm every detail as soon as possible.
+              Your reservation request has been received. We&rsquo;re so glad you&rsquo;re considering us to help plan your moment in Marrakech &mdash; our team will carefully review your message and reach out to confirm every detail as soon as possible.
             </p>
           </td>
         </tr>
@@ -77,7 +78,7 @@ function render_confirmation_email(string $name, string $phone, string $message)
 
         <tr>
           <td style="background-color:#3D2B34; padding:24px 32px; text-align:center;">
-            <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:rgba(255,255,255,0.6);">Luxury proposal &amp; romantic event planning in Barcelona, Spain.</p>
+            <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:rgba(255,255,255,0.6);">Luxury proposal &amp; romantic event planning in Marrakech, Morocco.</p>
             <p style="margin:6px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:11px; color:rgba(255,255,255,0.4);"><a href="{$siteUrl}" style="color:rgba(255,255,255,0.4); text-decoration:underline;">{$siteUrl}</a></p>
           </td>
         </tr>
@@ -106,7 +107,7 @@ function render_confirmation_plaintext(string $name, string $phone, string $mess
     return <<<TEXT
 Thank you, {$firstName}!
 
-Your reservation request has been received. We're so glad you're considering us to help plan your moment in Barcelona — our team will carefully review your message and reach out to confirm every detail as soon as possible.
+Your reservation request has been received. We're so glad you're considering us to help plan your moment in Marrakech — our team will carefully review your message and reach out to confirm every detail as soon as possible.
 
 What you sent:
 Name: {$name}
@@ -115,7 +116,7 @@ Message: {$message}
 
 Message us on WhatsApp: {$waLink}
 
-Luxury proposal & romantic event planning in Barcelona, Spain.
+Luxury proposal & romantic event planning in Marrakech, Morocco.
 TEXT;
 }
 
@@ -131,6 +132,7 @@ function render_notification_email(string $name, string $email, string $phone, s
     $when = e(date('Y-m-d H:i'));
     $mailtoLink = 'mailto:' . rawurlencode($email);
     $waLink = 'https://wa.me/' . preg_replace('/[^0-9]/', '', $phone);
+    $safeSiteName = e(SITE_NAME);
 
     return <<<HTML
 <!doctype html>
@@ -138,7 +140,7 @@ function render_notification_email(string $name, string $email, string $phone, s
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>New Website Inquiry — Proposal Packages Barcelona</title>
+<title>New Website Inquiry — {$safeSiteName}</title>
 </head>
 <body style="margin:0; padding:0; background-color:#FFF9F6; font-family:Georgia, 'Times New Roman', serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#FFF9F6; padding:32px 16px;">
@@ -148,7 +150,7 @@ function render_notification_email(string $name, string $email, string $phone, s
 
         <tr>
           <td style="background:linear-gradient(135deg,#E87DA0,#F9A8C4); padding:36px 32px; text-align:center;">
-            <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.85);">Proposal Packages Barcelona</p>
+            <p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.85);">{$safeSiteName}</p>
             <h1 style="margin:12px 0 0; font-family:Georgia, 'Times New Roman', serif; font-weight:normal; font-size:26px; color:#ffffff;">New Website Inquiry</h1>
             <p style="margin:6px 0 0; font-family:Arial, Helvetica, sans-serif; font-size:12px; color:rgba(255,255,255,0.75);">{$when}</p>
           </td>
@@ -203,9 +205,10 @@ HTML;
 function render_notification_plaintext(string $name, string $email, string $phone, string $message): string
 {
     $when = date('Y-m-d H:i');
+    $siteName = SITE_NAME;
 
     return <<<TEXT
-New Website Inquiry — Proposal Packages Barcelona
+New Website Inquiry — {$siteName}
 {$when}
 
 {$name} got in touch through the website. Here's what they shared, so you can reach back out at your convenience.
@@ -230,6 +233,7 @@ function render_sent_receipt_email(string $name, string $mailTo): string
     $safeName = e($name);
     $safeMailTo = e($mailTo);
     $when = e(date('Y-m-d H:i'));
+    $safeSiteName = e(SITE_NAME);
 
     return <<<HTML
 <!doctype html>
@@ -238,7 +242,7 @@ function render_sent_receipt_email(string $name, string $mailTo): string
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px; margin:0 auto; background:#FFFFFF; border:1px solid rgba(249,168,196,0.3); border-radius:14px;">
     <tr>
       <td style="padding:22px 26px;">
-        <p style="margin:0; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#E87DA0;">Proposal Packages Barcelona</p>
+        <p style="margin:0; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:#E87DA0;">{$safeSiteName}</p>
         <p style="margin:12px 0 0; font-size:14px; line-height:1.6;">A new website inquiry from {$safeName} was forwarded to {$safeMailTo} on {$when}.</p>
       </td>
     </tr>
@@ -251,9 +255,10 @@ HTML;
 function render_sent_receipt_plaintext(string $name, string $mailTo): string
 {
     $when = date('Y-m-d H:i');
+    $siteName = SITE_NAME;
 
     return <<<TEXT
-Proposal Packages Barcelona
+{$siteName}
 
 A new website inquiry from {$name} was forwarded to {$mailTo} on {$when}.
 TEXT;
