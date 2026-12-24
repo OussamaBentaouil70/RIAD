@@ -9,9 +9,9 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      // Run `php -S localhost:8000` from the repo root to test the
-      // reservation form locally against the real PHP endpoint.
-      '/php': 'http://localhost:8000',
+      // To test the reservation form locally: `npm run build`, then `npm run dev:forms`
+      // (Cloudflare Pages Functions on port 8788) next to `npm run dev`.
+      '/api': { target: 'http://localhost:8788', changeOrigin: false },
     },
   },
 });

@@ -1,0 +1,20 @@
+# Cloudflare Pages configuration (read automatically on each deploy)
+name = "marrakech-proposal"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-01"
+# Nodemailer needs Node's network modules
+compatibility_flags = ["nodejs_compat"]
+
+# Site texts used by functions/api/contact.ts (not secret).
+[vars]
+SITE_NAME = "Marrakech Proposal"
+SITE_URL = "https://marrakech.proposal-packages.com"
+SITE_CITY = "Marrakech"
+SITE_TAGLINE = "Luxury proposal & romantic event planning in Marrakech, Morocco."
+CONTACT_PERSON = "Erica"
+# Keep this in sync with WHATSAPP_NUMBER in src/lib/whatsapp.ts
+WHATSAPP_NUMBER = "212715083758"
+TIMEZONE = "Africa/Casablanca"
+
+# GMAIL_USER, GMAIL_APP_PASSWORD, FROM_EMAIL and ADMIN_EMAIL are set as secrets
+# in the Cloudflare dashboard. Never write them in this file: the repository may be public.
