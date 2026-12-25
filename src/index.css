@@ -2,243 +2,321 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── The cloth ───
+   The page is a blush handira: a fine wool weave as the ground, rose-madder
+   woven bands as seams, one row of sewn sequins per band, fringe on every
+   hanging panel. Berry ink for words; berry pills for the two real actions. */
+
+:root {
+  --wool: #F2C9CF;
+  --wool-light: #FAE6E9;
+  --card: #FFF7F8;
+  --band: #C96A80;
+  --madder: #B04E68;
+  --berry: #6A2139;
+  --plum: #7A2E45;
+  --muted: #8A3A54;
+  --sequin: #E9E4E6;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
-  font-family: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #3D2B34;
-  background: #FFF9F6;
+  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--berry);
+  background-color: var(--wool);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.7;
+  line-height: 1.65;
+  caret-color: var(--madder);
 }
 
 ::selection {
-  background: rgba(232, 125, 160, 0.22);
+  background: var(--berry);
+  color: var(--card);
 }
 
+:focus-visible {
+  outline: 2px solid var(--berry);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+html {
+  scrollbar-color: var(--band) var(--wool-light);
+}
+
+/* Wool grounds: a fine weft and warp, never a flat fill */
+.wool {
+  background-color: var(--wool);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(122, 46, 69, 0.045) 0 1px, transparent 1px 4px);
+}
+
+.wool-light {
+  background-color: var(--wool-light);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.35) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(90deg, rgba(122, 46, 69, 0.03) 0 1px, transparent 1px 5px);
+}
+
+.wool-madder {
+  background-color: var(--madder);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(90deg, rgba(60, 10, 25, 0.06) 0 1px, transparent 1px 4px);
+}
+
+/* Woven band: rose warp with blush picks */
+.band {
+  height: 22px;
+  background:
+    repeating-linear-gradient(90deg, var(--band) 0 10px, #F7DDE1 10px 13px, var(--band) 13px 22px, #E7A4B3 22px 24px);
+}
+
+.band--thin {
+  height: 10px;
+}
+
+/* Second weave: wider madder field with a pale double pick, so seams vary like a real handira */
+.band--alt {
+  height: 30px;
+  background:
+    repeating-linear-gradient(90deg, var(--madder) 0 18px, #F7DDE1 18px 20px, var(--band) 20px 23px, #F7DDE1 23px 25px, var(--madder) 25px 34px, #E7A4B3 34px 36px);
+}
+
+/* One row of sewn sequins under a band. Never two. */
+.sequins {
+  height: 20px;
+  background:
+    radial-gradient(circle at 42% 40%, #FFFFFF 0 1.6px, #F6F2F4 2.2px, var(--sequin) 3.6px, #CFC6CB 4.6px, transparent 5.1px)
+    0 50% / 20px 20px repeat-x;
+}
+
+/* A panel that hangs: woven top edge, fringe below */
+.panel {
+  position: relative;
+  background: var(--card);
+  box-shadow: 0 18px 40px -18px rgba(106, 33, 57, 0.35);
+}
+
+.panel--hung::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 100%;
+  height: 30px;
+  background: repeating-linear-gradient(90deg, var(--band) 0 3px, transparent 3px 8px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  transform-origin: top center;
+}
+
+.panel-top::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12px;
+  background:
+    repeating-linear-gradient(90deg, var(--band) 0 10px, #F7DDE1 10px 13px, var(--band) 13px 22px, #E7A4B3 22px 24px);
+}
+
+/* Type */
 .display {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.15;
+  font-family: 'Marcellus', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
-.eyebrow {
-  font-family: 'Jost', sans-serif;
+.caps {
+  font-family: 'Marcellus', Georgia, serif;
   text-transform: uppercase;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  font-size: 0.72rem;
-  color: #7A5C68;
+  letter-spacing: 0.14em;
 }
 
+.measure {
+  max-width: 62ch;
+}
+
+/* Caption: the place, then the light */
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  color: var(--berry);
+  font-size: 13px;
+  line-height: 1;
+  padding: 8px 14px;
+  border-radius: 999px;
+}
+
+.caption__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 40%, #FFFFFF 0 1.4px, var(--sequin) 3px, #BFB3B9 4.5px);
+}
+
+/* Actions: berry pills are reserved for sending the request and opening WhatsApp */
 .btn-primary {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 10px;
   border: none;
-  background: #E87DA0;
-  color: #FFFFFF;
-  padding: 16px 36px;
-  border-radius: 99px;
-  font-size: 0.95rem;
-  font-weight: 500;
-  box-shadow: rgba(232, 125, 160, 0.38) 0px 8px 28px 0px;
-  transition: opacity 0.3s ease, box-shadow 0.3s ease;
+  background: var(--plum);
+  color: #fff;
+  padding: 15px 30px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  box-shadow: 0 10px 22px -10px rgba(106, 33, 57, 0.55);
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
   cursor: pointer;
 }
 
 .btn-primary:hover {
-  opacity: 0.85;
+  background: var(--berry);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 26px -12px rgba(106, 33, 57, 0.6);
 }
 
 .btn-primary:active {
-  opacity: 0.75;
+  transform: translateY(0);
 }
 
 .btn-secondary {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  border: none;
+  justify-content: center;
+  gap: 10px;
   background: transparent;
-  color: #3D2B34;
-  padding: 16px 30px;
-  border-radius: 99px;
+  color: var(--berry);
+  padding: 14px 26px;
+  border: 1px solid rgba(106, 33, 57, 0.35);
+  border-radius: 999px;
   font-size: 0.95rem;
   font-weight: 500;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
 }
 
 .btn-secondary:hover {
-  background: rgba(232, 125, 160, 0.15);
+  background: rgba(255, 255, 255, 0.5);
+  border-color: var(--berry);
 }
 
-.btn-secondary:active {
-  background: rgba(232, 125, 160, 0.25);
-}
-
-.link-fine {
-  position: relative;
-  display: inline-block;
-  color: #7A5C68;
+.link-thread {
+  color: var(--berry);
   font-weight: 500;
-  text-decoration: none;
-  transition: color 0.3s ease;
-}
-
-.link-fine:hover {
-  color: #E87DA0;
   text-decoration: underline;
+  text-decoration-color: var(--band);
+  text-decoration-thickness: 2px;
+  transition: text-decoration-color 0.2s ease;
 }
 
-.card-blush {
-  background: #FDE8EE;
-  border: 1px solid rgba(249, 168, 196, 0.3);
-  border-radius: 16px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.card-blush:hover {
-  border-color: rgba(232, 125, 160, 0.5);
-  box-shadow: rgba(200, 100, 140, 0.08) 0px 4px 20px 0px;
-}
-
-.card-clean {
-  background: #FFF9F6;
-  border: 1px solid rgba(249, 168, 196, 0.28);
-  border-radius: 18px;
-  box-shadow: rgba(61, 43, 52, 0.08) 0px 10px 28px 0px;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  overflow: hidden;
-}
-
-.card-clean:hover {
-  border-color: rgba(232, 125, 160, 0.4);
-  box-shadow: rgba(200, 100, 140, 0.14) 0px 20px 60px 0px;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.85s ease, transform 0.85s ease;
-}
-
-.reveal.in {
-  opacity: 1;
-  transform: translateY(0);
+.link-thread:hover {
+  text-decoration-color: var(--berry);
 }
 
 /* ─── Form fields ─── */
 .field-label {
   display: block;
-  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-  margin-bottom: 8px;
+  color: var(--muted);
+  margin-bottom: 6px;
 }
 
 .field-input,
 .field-textarea {
   width: 100%;
-  background: #FFF9F6;
-  border: 1px solid rgba(249, 168, 196, 0.5);
+  background: #fff;
+  border: 1px solid rgba(176, 78, 104, 0.35);
   border-radius: 10px;
-  padding: 13px 16px;
-  font-family: 'Jost', sans-serif;
-  font-size: 0.96rem;
-  color: #3D2B34;
+  padding: 12px 14px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 1rem;
+  color: var(--berry);
   outline: none;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .field-input::placeholder,
 .field-textarea::placeholder {
-  color: rgba(122, 92, 104, 0.55);
+  color: var(--muted);
 }
 
 .field-input:focus,
 .field-textarea:focus {
-  border-color: #E87DA0;
-  box-shadow: 0 0 0 3px rgba(232, 125, 160, 0.15);
+  border-color: var(--madder);
+  box-shadow: 0 0 0 3px rgba(176, 78, 104, 0.18);
 }
 
 .field-textarea {
   resize: vertical;
-  min-height: 110px;
+  min-height: 104px;
 }
 
 .field-error {
-  border-color: #D14565 !important;
-  box-shadow: 0 0 0 3px rgba(209, 69, 101, 0.15) !important;
+  border-color: #B3263F !important;
+  box-shadow: 0 0 0 3px rgba(179, 38, 63, 0.15) !important;
 }
 
 .field-error-text {
   margin-top: 6px;
-  font-size: 0.76rem;
-  color: #D14565;
+  font-size: 0.8rem;
+  color: #A3203A;
 }
 
-/* Dark-variant fields (hero glass card, over the photo) */
-.field-input--dark,
-.field-textarea--dark {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #fff;
-}
-
-.field-input--dark::placeholder,
-.field-textarea--dark::placeholder {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.field-input--dark:focus,
-.field-textarea--dark:focus {
-  border-color: #F9A8C4;
-  box-shadow: 0 0 0 3px rgba(249, 168, 196, 0.2);
-}
-
-/* ─── react-phone-number-input overrides ─── */
+/* react-phone-number-input */
 .PhoneInput {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #FFF9F6;
-  border: 1px solid rgba(249, 168, 196, 0.5);
+  background: #fff;
+  border: 1px solid rgba(176, 78, 104, 0.35);
   border-radius: 10px;
   padding: 0 14px;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .PhoneInput:focus-within {
-  border-color: #E87DA0;
-  box-shadow: 0 0 0 3px rgba(232, 125, 160, 0.15);
+  border-color: var(--madder);
+  box-shadow: 0 0 0 3px rgba(176, 78, 104, 0.18);
 }
 
 .PhoneInput--error {
-  border-color: #D14565;
+  border-color: #B3263F;
 }
 
 .PhoneInputInput {
   border: none;
   background: transparent;
   outline: none;
-  padding: 13px 2px;
-  font-family: 'Jost', sans-serif;
-  font-size: 0.96rem;
-  color: #3D2B34;
+  padding: 12px 2px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 1rem;
+  color: var(--berry);
 }
 
 .PhoneInputInput::placeholder {
-  color: rgba(122, 92, 104, 0.55);
+  color: var(--muted);
 }
 
 .PhoneInputCountrySelect {
@@ -250,90 +328,52 @@ body {
   overflow: hidden;
 }
 
-.PhoneInput--dark {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
+/* ─── The one authored moment: the hero cloth is woven in ─── */
+@keyframes weave-in {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
-.PhoneInput--dark:focus-within {
-  border-color: #F9A8C4;
-  box-shadow: 0 0 0 3px rgba(249, 168, 196, 0.2);
+@keyframes hang {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.PhoneInput--dark .PhoneInputInput {
-  color: #fff;
+@keyframes fringe-sway {
+  0% { transform: skewX(0deg); }
+  35% { transform: skewX(4deg); }
+  70% { transform: skewX(-2deg); }
+  100% { transform: skewX(0deg); }
 }
 
-.PhoneInput--dark .PhoneInputInput::placeholder {
-  color: rgba(255, 255, 255, 0.5);
+.weave-in {
+  animation: weave-in 1.1s var(--ease-out) both;
 }
 
-.PhoneInput--dark .PhoneInputCountrySelectArrow {
-  color: #fff;
-  opacity: 0.7;
+.weave-in--late {
+  animation-delay: 0.15s;
 }
 
-.faq-grid {
-  display: grid;
-  gap: 16px;
+.hang-in {
+  animation: hang 0.9s var(--ease-out) 0.35s both;
 }
 
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(100px);
+.hang-in.panel--hung::after {
+  animation: fringe-sway 1.6s var(--ease-out) 0.9s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
+  .weave-in,
+  .hang-in,
+  .hang-in.panel--hung::after {
+    animation: none;
   }
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-100px);
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.animate-slide-in-right {
-  animation: slideInRight 0.6s ease-out forwards;
-}
-
-.animate-slide-in-left {
-  animation: slideInLeft 0.6s ease-out forwards;
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.8s ease-out forwards;
-}
-
-.animate-scale-in {
-  animation: scaleIn 0.5s ease-out forwards;
 }

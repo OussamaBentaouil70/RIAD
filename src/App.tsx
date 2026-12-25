@@ -1,82 +1,53 @@
-import { useState, useEffect, useRef } from 'react';
-import InteractiveImageBentoGallery from './components/ui/bento-gallery';
+import { useState, useEffect } from 'react';
 import ReservationForm from './components/ReservationForm';
 import ExperienceModal, { type Experience } from './components/ExperienceModal';
 import { waLink } from './lib/whatsapp';
 
-import desertProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Desert Proposal.png';
-import rooftopProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Rooftop proposal.png';
-import poolsideProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Poolside Proposal.png';
-import hotAirBalloonProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Hot air balloon Proposal.png';
-import beachProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Beach Proposal.png';
-import customProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Custom proposal.png';
-import aboutMeImg from '../assets/Marrakech Proposals/Who We Are/About me.png';
+import desertProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Desert Proposal.webp';
+import rooftopProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Rooftop proposal.webp';
+import poolsideProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Poolside Proposal.webp';
+import hotAirBalloonProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Hot air balloon Proposal.webp';
+import beachProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Beach Proposal.webp';
+import customProposalImg from '../assets/Marrakech Proposals/Beyond Celebrations/Proposal subpage/Copy of Custom proposal.webp';
+import aboutMeImg from '../assets/Marrakech Proposals/Who We Are/About me.webp';
+import elopementImg from '../assets/Marrakech Proposals/Featured Work/Intimate Elopements.webp';
+import destinationWeddingImg from '../assets/Marrakech Proposals/Featured Work/Destination Weddings.webp';
 
-/* ─── Intersection Observer Hook ─── */
-function useReveal() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.add('in');
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return ref;
-}
+const START_MESSAGE = "Hi Erica! I'd love to start planning a proposal in Marrakech.";
+const WRAP = 'max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-14';
 
-function Reveal({ children, className = '', delay }: { children: React.ReactNode; className?: string; delay?: string }) {
-  const ref = useReveal();
+/* ─── Cloth parts ─── */
+function Seam({ weave = false, alt = false }: { weave?: boolean; alt?: boolean }) {
   return (
-    <div ref={ref} className={`reveal ${className}`} style={delay ? { transitionDelay: delay } : undefined}>
-      {children}
+    <div aria-hidden="true">
+      <div className={`band ${alt ? 'band--alt' : ''} ${weave ? 'weave-in' : ''}`} />
+      <div className={`sequins ${weave ? 'weave-in weave-in--late' : ''}`} />
     </div>
   );
 }
 
-/* ─── WhatsApp Icon ─── */
+function Caption({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="caption">
+      <span className="caption__dot" aria-hidden="true" />
+      {children}
+    </span>
+  );
+}
+
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} fill="currentColor" viewBox="0 0 24 24">
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.862 11.862 0 005.682 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
     </svg>
   );
 }
 
-/* ─── WhatsApp Sticky Button ─── */
-function WhatsAppSticky() {
+function WhatsAppLink({ message, children }: { message?: string; children: React.ReactNode }) {
   return (
-    <a
-      href={waLink("Hi Erica! I'd love to start planning a proposal in Marrakech.")}
-      target="_blank"
-      rel="noopener"
-      className="fixed bottom-6 right-6 z-[90] w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_8px_36px_rgba(61,43,52,0.28)] hover:scale-110 transition-transform duration-300"
-      aria-label="Message Erica on WhatsApp"
-    >
-      <WhatsAppIcon className="w-7 h-7 text-white" />
-    </a>
-  );
-}
-
-/* ─── Section WhatsApp Button ─── */
-function SectionWhatsAppButton({ light = false, message }: { light?: boolean; message?: string }) {
-  return (
-    <a
-      href={waLink(message)}
-      target="_blank"
-      rel="noopener"
-      className={`inline-flex items-center gap-3 text-[13px] transition-colors duration-300 ${light ? 'text-white/70 hover:text-white' : 'text-taupe hover:text-rose'}`}
-    >
-      <WhatsAppIcon className="w-5 h-5" />
-      <span className="tracking-wide">Message on WhatsApp</span>
+    <a href={waLink(message)} target="_blank" rel="noopener" className="link-thread inline-flex items-center gap-2 text-[15px]">
+      <WhatsAppIcon className="w-[18px] h-[18px] text-plum" />
+      {children}
     </a>
   );
 }
@@ -84,48 +55,40 @@ function SectionWhatsAppButton({ light = false, message }: { light?: boolean; me
 /* ─── HEADER ─── */
 const NAV_ITEMS = [
   { label: 'About', href: '#about' },
+  { label: 'Proposals', href: '#proposals' },
   { label: 'Our Commitment', href: '#commitment' },
-  { label: 'Beyond Proposals', href: '#beyond' },
   { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Beyond Proposals', href: '#beyond' },
   { label: 'FAQ', href: '#faq' },
 ];
 
-function Header({ scrolled, onMobileOpen }: { scrolled: boolean; onMobileOpen: () => void }) {
+function Header({ onMobileOpen }: { onMobileOpen: () => void }) {
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ${scrolled ? 'bg-cream/90 backdrop-blur-md shadow-[0_4px_24px_rgba(200,100,140,0.1)]' : 'bg-transparent'}`}
-    >
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px]">
-        <div className="h-[72px] md:h-[80px] flex items-center justify-between">
-          <a href="#" className="flex items-baseline gap-4">
-            <span className={`display text-[18px] md:text-[21px] leading-tight transition-colors duration-300 ${scrolled ? 'text-charcoal' : 'text-white'}`}>Marrakech</span>
-            <span className={`eyebrow text-[10px] hidden sm:inline transition-colors duration-300 ${scrolled ? 'text-taupe' : 'text-white/70'}`}>Proposal</span>
-          </a>
-          <nav className="hidden lg:flex items-center gap-9 text-[13.5px]">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className={`transition-colors duration-300 ${scrolled ? 'text-charcoal hover:text-rose' : 'text-white/90 hover:text-blush'}`}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-6">
-            <a
-              href={waLink("Hi Erica! I'd love to start planning a proposal in Marrakech.")}
-              target="_blank"
-              rel="noopener"
-              className={`hidden md:inline-flex items-center rounded-full px-6 py-2.5 text-[13px] font-medium transition-all duration-300 ${scrolled ? 'bg-rose text-white hover:opacity-85' : 'bg-white/15 text-white border border-white/40 hover:bg-white/25'}`}
-            >
-              Let&rsquo;s Talk
+    <header className="sticky top-0 z-40 wool shadow-[0_8px_20px_-16px_rgba(106,33,57,0.5)]">
+      <div className="band band--thin" aria-hidden="true" />
+      <div className={`${WRAP} h-[68px] md:h-[76px] flex items-center justify-between gap-6`}>
+        <a href="#hero" className="flex flex-col leading-none">
+          <span className="caps text-[15px] md:text-[17px] text-berry">Marrakech Proposal</span>
+          <span className="hidden sm:block text-[12px] text-muted mt-1.5">Luxury proposal planning in Marrakech</span>
+        </a>
+        <nav className="hidden xl:flex items-center gap-7 text-[14.5px]" aria-label="Main">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.label} href={item.href} className="text-berry hover:underline decoration-band decoration-2">
+              {item.label}
             </a>
-            <button onClick={onMobileOpen} className="lg:hidden w-9 h-9 flex flex-col items-end justify-center gap-[6px] cursor-pointer group" aria-label="Open menu">
-              <span className={`block w-6 h-px transition-all duration-300 ${scrolled ? 'bg-charcoal' : 'bg-white'} group-hover:w-5`} />
-              <span className={`block w-4 h-px transition-all duration-300 ${scrolled ? 'bg-charcoal' : 'bg-white'} group-hover:w-6`} />
-            </button>
-          </div>
+          ))}
+        </nav>
+        <div className="flex items-center gap-3">
+          <a href={waLink(START_MESSAGE)} target="_blank" rel="noopener" className="btn-primary !py-2.5 !px-5 !text-[14px]">
+            <WhatsAppIcon className="w-4 h-4" />
+            <span className="hidden sm:inline">WhatsApp Erica</span>
+            <span className="sm:hidden">WhatsApp</span>
+          </a>
+          <button onClick={onMobileOpen} className="xl:hidden w-11 h-11 flex flex-col items-center justify-center gap-[6px] rounded-full hover:bg-white/40" aria-label="Open menu">
+            <span className="block w-6 h-[2px] bg-berry rounded" />
+            <span className="block w-6 h-[2px] bg-berry rounded" />
+            <span className="block w-6 h-[2px] bg-berry rounded" />
+          </button>
         </div>
       </div>
     </header>
@@ -146,38 +109,28 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   }, [onClose]);
 
   return (
-    <div className={`fixed inset-0 z-[60] transition-opacity duration-500 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-      <div className="absolute inset-0 bg-charcoal/60 backdrop-blur-sm" onClick={onClose} />
-      <div className={`absolute right-0 top-0 h-full w-full max-w-[400px] bg-cream shadow-2xl transition-transform duration-500 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}>
+    <div className={`fixed inset-0 z-[60] transition-opacity duration-300 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`} aria-hidden={!open}>
+      <div className="absolute inset-0 bg-berry/40" onClick={onClose} />
+      <div className={`absolute right-0 top-0 h-full w-full max-w-[400px] wool-light shadow-[0_18px_40px_-18px_rgba(106,33,57,0.35)] transition-transform duration-500 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}>
         <div className="h-full flex flex-col">
-          <div className="px-8 py-6 flex items-center justify-between border-b border-blush/30">
-            <span className="display text-[20px] text-charcoal">Marrakech Proposal</span>
-            <button onClick={onClose} className="w-10 h-10 flex items-center justify-center text-taupe hover:text-rose transition-colors cursor-pointer">
+          <Seam />
+          <div className="px-7 py-5 flex items-center justify-between">
+            <span className="caps text-[16px] text-berry">Marrakech Proposal</span>
+            <button onClick={onClose} className="w-11 h-11 flex items-center justify-center rounded-full text-berry hover:bg-white/60" aria-label="Close menu">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
-          <nav className="flex-1 px-8 py-12 space-y-8">
-            {NAV_ITEMS.map((item, i) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={onClose}
-                className="block text-[28px] display text-charcoal hover:text-rose transition-all duration-300 hover:translate-x-2"
-                style={{ transitionDelay: open ? `${i * 50}ms` : '0ms' }}
-              >
+          <nav className="flex-1 px-7 py-6 space-y-5" aria-label="Mobile">
+            {NAV_ITEMS.map((item) => (
+              <a key={item.label} href={item.href} onClick={onClose} tabIndex={open ? 0 : -1} className="block display text-[30px] text-berry hover:text-madder">
                 {item.label}
               </a>
             ))}
           </nav>
-          <div className="px-8 py-8 border-t border-blush/30">
-            <a
-              href={waLink("Hi Erica! I'd love to start planning a proposal in Marrakech.")}
-              target="_blank"
-              rel="noopener"
-              className="btn-primary w-full justify-center"
-            >
+          <div className="px-7 py-8">
+            <a href={waLink(START_MESSAGE)} target="_blank" rel="noopener" tabIndex={open ? 0 : -1} className="btn-primary w-full">
               <WhatsAppIcon className="w-5 h-5" />
               Message on WhatsApp
             </a>
@@ -188,271 +141,178 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   );
 }
 
-/* ─── BLOCK 1: HERO ─── */
+/* ─── 1. HERO: the cloth is woven in, the photo hangs, the form waits beside it ─── */
 function HeroSection() {
-  const [animate, setAnimate] = useState(false);
-
-  useEffect(() => {
-    setAnimate(true);
-  }, []);
-
   return (
-    <section id="hero" className="relative min-h-[100vh] flex items-center overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <img
-          src={desertProposalImg}
-          alt="Romantic proposal setup at sunset in the Agafay Desert near Marrakech, styled by Erica"
-          className="w-full h-full object-cover"
-          loading="eager"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-charcoal/10" />
-      </div>
-
-      <div className="relative z-10 max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-32 w-full">
-        <div className="grid grid-cols-12 gap-y-14 lg:gap-x-16 items-center">
-          <div className="col-span-12 lg:col-span-7">
-            <div className={`transition-all duration-1000 delay-200 ${animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-              <p className="eyebrow mb-7 text-white/70">Luxury Proposal Planning — Marrakech</p>
-            </div>
-            <div className={`transition-all duration-1000 delay-300 ${animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-              <h1 className="display text-[42px] sm:text-[54px] lg:text-[60px] xl:text-[68px] leading-[1.08] text-white max-w-[680px]">
-                Every Love Story Deserves an Unforgettable Setting
-              </h1>
-            </div>
-            <div className={`transition-all duration-1000 delay-400 ${animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-              <p className="mt-8 md:mt-10 max-w-[500px] text-[17px] leading-relaxed text-white/85">
-                From planning to the perfect click, we take care of every detail to make your proposal unforgettable — personalized photography, video, and decor in one of the most breathtaking cities in the world.
-              </p>
-            </div>
-            <div className={`mt-10 md:mt-12 flex flex-wrap items-center gap-8 transition-all duration-1000 delay-500 ${animate ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-              <a href={waLink("Hi Erica! I'd love to start planning a proposal in Marrakech.")} target="_blank" rel="noopener" className="btn-primary">
-                Start Planning <span aria-hidden="true">&#8594;</span>
-              </a>
-              <a href="#featured-work" className="text-[14px] text-white/80 hover:text-blush transition-colors underline-offset-4 hover:underline">
-                See Featured Work
-              </a>
-            </div>
+    <section id="hero" className="wool">
+      <Seam weave />
+      <div className={`${WRAP} pt-10 md:pt-14 pb-20 md:pb-24 grid gap-12 lg:gap-14 lg:grid-cols-[minmax(0,1fr)_420px] items-start`}>
+        <div>
+          <h1 className="display text-berry text-[40px] sm:text-[52px] lg:text-[60px] max-w-[760px]">
+            Every love story deserves an unforgettable setting
+          </h1>
+          <p className="mt-6 text-[17px] md:text-[18px] text-muted measure">
+            From planning to the perfect click, we take care of every detail to make your proposal unforgettable — personalized photography, video, and decor in one of the most breathtaking cities in the world.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <WhatsAppLink message={START_MESSAGE}>Or message Erica on WhatsApp</WhatsAppLink>
+            <a href="#proposals" className="link-thread text-[15px]">See Featured Work</a>
           </div>
 
-          <div className={`col-span-12 lg:col-span-5 transition-all duration-1000 delay-700 ${animate ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-12'}`}>
-            <div className="bg-charcoal/60 backdrop-blur-md border border-white/10 rounded-2xl p-7 md:p-9 shadow-[0_20px_60px_rgba(40,15,25,0.35)]">
-              <p className="eyebrow mb-2 text-blush">Start Planning</p>
-              <h3 className="display text-[26px] text-white mb-6">Request a Reservation</h3>
-              <ReservationForm variant="dark" />
-            </div>
-          </div>
+          <figure className="panel panel--hung hang-in mt-10 mb-8">
+            <img
+              src={desertProposalImg}
+              alt="Romantic proposal setup at sunset in the Agafay Desert near Marrakech, styled by Erica"
+              className="block w-full aspect-[16/10] lg:aspect-[16/9] object-cover"
+              loading="eager"
+              fetchPriority="high"
+            />
+            <figcaption className="absolute left-4 top-4">
+              <Caption>Agafay Desert · at sunset</Caption>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="panel panel-top p-6 sm:p-8 lg:sticky lg:top-[104px]">
+          <h2 className="display text-[28px] text-berry">Request a Reservation</h2>
+          <p className="text-[14.5px] text-muted mt-1 mb-6">Tell us your idea and how to reach you.</p>
+          <ReservationForm />
         </div>
       </div>
     </section>
   );
 }
 
-/* ─── BLOCK 2: FEATURED WORK ─── */
-function FeaturedWorkSection() {
-  const imageItems = [
-    { id: 1, title: 'Desert Proposal', desc: 'Candlelight and breathtaking sunset views in the Agafay Desert.', url: desertProposalImg, span: 'col-span-2 row-span-2' },
-    { id: 2, title: 'Rooftop Proposal', desc: 'Panoramic views above the vibrant city of Marrakech.', url: rooftopProposalImg, span: 'col-span-1 row-span-1' },
-    { id: 3, title: 'Poolside Proposal', desc: 'Soft lighting and floral styling by a private pool.', url: poolsideProposalImg, span: 'col-span-1 row-span-1' },
-    { id: 4, title: 'Hot Air Balloon Proposal', desc: 'A sunrise engagement above breathtaking landscapes.', url: hotAirBalloonProposalImg, span: 'col-span-1 row-span-2' },
-    { id: 5, title: 'Beach Proposal', desc: 'Sunset views by the ocean in Agadir or Essaouira.', url: beachProposalImg, span: 'col-span-1 row-span-1' },
-    { id: 6, title: 'Custom Proposal', desc: 'Designed entirely around your story.', url: customProposalImg, span: 'col-span-2 row-span-1' },
-  ];
-
-  return (
-    <section id="featured-work" className="bg-cream">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-28">
-        <Reveal>
-          <div className="text-center mb-16">
-            <p className="eyebrow mb-4">Featured Work</p>
-            <h2 className="display text-[42px] md:text-[54px] text-charcoal">Signature proposals in Marrakech</h2>
-            <p className="mt-4 max-w-[500px] mx-auto text-[15px] text-taupe">Click any moment to see it up close.</p>
-          </div>
-        </Reveal>
-
-        <InteractiveImageBentoGallery imageItems={imageItems} />
-      </div>
-    </section>
-  );
-}
-
-/* ─── BLOCK 3: OUR COMMITMENT ─── */
-function CommitmentSection() {
-  const items = [
-    { symbol: '✦', title: 'Tailored Romantic Design', desc: 'Every proposal is created around your love story, personality, style, and the emotion you want to create.' },
-    { symbol: '◈', title: 'Iconic Marrakech Locations', desc: 'From Agafay Desert sunsets to private riads, rooftops, gardens, and luxury venues, we select the perfect setting for your moment.' },
-    { symbol: '◎', title: 'Discreet Planning', desc: 'We handle the setup, timing, logistics, suppliers, and surprise details so everything feels effortless and natural.' },
-    { symbol: '❋', title: 'Emotion with Elegance', desc: 'Romantic, refined, and unforgettable experiences designed with Moroccan beauty, warmth, and soul.' },
-  ];
-
-  return (
-    <section id="commitment" className="bg-lavender/40">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-28 lg:py-[124px]">
-        <Reveal>
-          <div className="max-w-[620px] mb-14 md:mb-20">
-            <p className="eyebrow mb-4">Our Commitment</p>
-            <h2 className="display text-[42px] md:text-[54px] text-charcoal">The Marrakech Proposal Promise</h2>
-          </div>
-        </Reveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {items.map((a, i) => (
-            <Reveal key={i} delay={`${i * 0.08}s`}>
-              <div className="card-blush px-8 py-10 h-full">
-                <div className="text-rose text-2xl mb-5">{a.symbol}</div>
-                <h3 className="display text-[24px] mb-3 text-charcoal">{a.title}</h3>
-                <p className="text-[15px] text-taupe leading-relaxed">{a.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ─── BLOCK 4: ABOUT ERICA ─── */
+/* ─── 2. MEET ERICA ─── */
 function AboutSection() {
   return (
-    <section id="about" className="bg-white">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-28 lg:py-[132px]">
-        <div className="grid grid-cols-12 gap-y-12 lg:gap-x-16 items-center">
-          <Reveal className="col-span-12 lg:col-span-5">
-            <div className="card-clean">
-              <img
-                src={aboutMeImg}
-                alt="Erica, luxury proposal planner in Marrakech"
-                className="w-full h-full object-cover aspect-[4/5]"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
-          <Reveal className="col-span-12 lg:col-span-7 lg:pl-6" delay="0.1s">
-            <p className="eyebrow text-rose mb-3">Who We Are</p>
-            <h2 className="display text-[38px] md:text-[46px] mb-6 text-charcoal">Meet Erica</h2>
-            <div className="space-y-5 text-[16px] leading-relaxed text-charcoal/80 max-w-[560px]">
-              <p>I&rsquo;m Erica, a luxury proposal &amp; wedding planner based in Marrakech, passionate about creating elegant and unforgettable experiences inspired by the beauty of Morocco.</p>
-              <p>With over 10 years of experience in luxury events, I specialize in romantic proposals, elopements, and intimate celebrations thoughtfully designed around each couple&rsquo;s vision. From the Agafay Desert to private riads and rooftops, every detail is carefully curated to create authentic, emotional, and timeless moments.</p>
-              <p>Together with my team, we combine creativity, organization, and attention to detail to transform your special occasion into a truly memorable experience.</p>
-            </div>
-            <div className="mt-8">
-              <a href={waLink("Hi Erica! I'd love to talk about planning our proposal.")} target="_blank" rel="noopener" className="link-fine text-[14.5px]">
-                Say hello on WhatsApp &#8594;
-              </a>
-            </div>
-          </Reveal>
+    <section id="about" className="wool-light">
+      <Seam alt />
+      <div className={`${WRAP} py-20 md:py-28 grid gap-14 lg:grid-cols-12 items-center`}>
+        <figure className="lg:col-span-5 panel panel--hung mb-6">
+          <img src={aboutMeImg} alt="Erica, luxury proposal planner in Marrakech" className="block w-full aspect-[4/5] object-cover" loading="lazy" />
+        </figure>
+        <div className="lg:col-span-7 lg:pl-8">
+          <h2 className="display text-[40px] md:text-[52px] text-berry">Meet Erica</h2>
+          <div className="mt-7 space-y-5 text-[17px] leading-relaxed text-berry/90 measure">
+            <p>I&rsquo;m Erica, a luxury proposal &amp; wedding planner based in Marrakech, passionate about creating elegant and unforgettable experiences inspired by the beauty of Morocco.</p>
+            <p>With over 10 years of experience in luxury events, I specialize in romantic proposals, elopements, and intimate celebrations thoughtfully designed around each couple&rsquo;s vision. From the Agafay Desert to private riads and rooftops, every detail is carefully curated to create authentic, emotional, and timeless moments.</p>
+            <p>Together with my team, we combine creativity, organization, and attention to detail to transform your special occasion into a truly memorable experience.</p>
+          </div>
+          <div className="mt-8">
+            <WhatsAppLink message="Hi Erica! I'd love to talk about planning our proposal.">Say hello on WhatsApp</WhatsAppLink>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-/* ─── BLOCK 5: BEYOND PROPOSALS ─── */
-const BEYOND_ITEMS: Experience[] = [
+/* ─── 3. SIGNATURE PROPOSALS: six panels hung on one line ─── */
+type Proposal = Experience & { short: string; aspect: string };
+
+const PROPOSALS: Proposal[] = [
   {
     title: 'Desert Proposal',
     img: desertProposalImg,
+    short: 'Candlelight and breathtaking sunset views in the Agafay Desert.',
+    aspect: 'aspect-[3/2]',
     desc: 'A romantic luxury proposal experience in the Agafay Desert, surrounded by breathtaking landscapes and sunset views.',
     longDesc: 'A magical sunset experience in the Agafay Desert — candlelight, breathtaking landscapes, and a romantic atmosphere designed for an unforgettable "Yes".',
-    highlights: [
-      'Luxury desert setup + styling',
-      'Candles, flowers + ambient lighting',
-      'Coordination + surprise planning',
-    ],
+    highlights: ['Luxury desert setup + styling', 'Candles, flowers + ambient lighting', 'Coordination + surprise planning'],
   },
   {
     title: 'Rooftop Proposal',
     img: rooftopProposalImg,
+    short: 'Panoramic views above the vibrant city of Marrakech.',
+    aspect: 'aspect-[3/2]',
     desc: 'Celebrate your proposal above the vibrant city of Marrakech with panoramic views and a romantic atmosphere.',
     longDesc: 'An intimate proposal above the rooftops of Marrakech with panoramic views, refined décor, and a romantic atmosphere under the stars.',
-    highlights: [
-      'Private rooftop venue selection',
-      'Floral styling + candlelit ambiance',
-      'Full setup + discreet coordination',
-    ],
+    highlights: ['Private rooftop venue selection', 'Floral styling + candlelit ambiance', 'Full setup + discreet coordination'],
   },
   {
     title: 'Poolside Proposal',
     img: poolsideProposalImg,
+    short: 'Soft lighting and floral styling by a private pool.',
+    aspect: 'aspect-[4/5]',
     desc: 'A sophisticated poolside marriage proposal designed in a luxury villa or riad in Marrakech.',
     longDesc: 'An elegant poolside proposal in a luxury villa or riad combining soft lighting, romantic décor, and timeless sophistication.',
-    highlights: [
-      'Luxury villa/riad sourcing',
-      'Poolside styling + floral décor',
-      'Planning + on-site coordination',
-    ],
+    highlights: ['Luxury villa/riad sourcing', 'Poolside styling + floral décor', 'Planning + on-site coordination'],
   },
   {
     title: 'Hot Air Balloon Proposal',
     img: hotAirBalloonProposalImg,
+    short: 'A sunrise engagement above breathtaking landscapes.',
+    aspect: 'aspect-[4/3]',
     desc: 'A once-in-a-lifetime engagement experience above the breathtaking landscapes of Marrakech at sunrise.',
     longDesc: 'A once-in-a-lifetime sunrise proposal experience above the breathtaking landscapes of Marrakech and the Atlas Mountains.',
-    highlights: [
-      'Balloon experience coordination',
-      'Romantic setup + celebration details',
-      'Transportation + surprise assistance',
-    ],
+    highlights: ['Balloon experience coordination', 'Romantic setup + celebration details', 'Transportation + surprise assistance'],
   },
   {
     title: 'Beach Proposal',
     img: beachProposalImg,
+    short: 'Sunset views by the ocean in Agadir or Essaouira.',
+    aspect: 'aspect-[4/5]',
     desc: 'A dreamy beach proposal with elegant décor, candles, flowers, and sunset views by the ocean.',
     longDesc: 'A dreamy seaside proposal with sunset views, elegant styling, candles, and a romantic atmosphere by the ocean.',
-    highlights: [
-      'Beach setup + romantic décor',
-      'Sunset ambiance + floral styling',
-      'Full planning + coordination',
-    ],
+    highlights: ['Beach setup + romantic décor', 'Sunset ambiance + floral styling', 'Full planning + coordination'],
   },
   {
     title: 'Custom Proposal',
     img: customProposalImg,
+    short: 'Designed entirely around your story.',
+    aspect: 'aspect-[4/5]',
     desc: 'A fully personalized marriage proposal experience tailored to your vision, story, and style.',
     longDesc: 'A fully personalized proposal experience tailored to your story, vision, and dream setting anywhere in Marrakech.',
-    highlights: [
-      'Bespoke concept creation',
-      'Venue sourcing + creative direction',
-      'Complete planning + logistics',
-    ],
+    highlights: ['Bespoke concept creation', 'Venue sourcing + creative direction', 'Complete planning + logistics'],
   },
 ];
 
-function BeyondSection({ onReserve }: { onReserve: (title: string) => void }) {
+function ProposalPanel({ p, onOpen }: { p: Proposal; onOpen: () => void }) {
+  return (
+    <button
+      onClick={onOpen}
+      className="group panel panel--hung w-full text-left mb-12"
+      aria-label={`${p.title}: see details`}
+    >
+      <div className={`relative overflow-hidden ${p.aspect}`}>
+        <img src={p.img} alt={p.title} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" loading="lazy" />
+      </div>
+      <div className="px-5 pt-4 pb-5">
+        <h3 className="display text-[24px] text-berry group-hover:underline decoration-band decoration-2 underline-offset-4">{p.title}</h3>
+        <p className="mt-1.5 text-[15px] text-muted">{p.short}</p>
+      </div>
+    </button>
+  );
+}
+
+function ProposalsSection({ onReserve }: { onReserve: (title: string) => void }) {
   const [selected, setSelected] = useState<Experience | null>(null);
+  const columns = [
+    [PROPOSALS[0], PROPOSALS[4]],
+    [PROPOSALS[2], PROPOSALS[1]],
+    [PROPOSALS[3], PROPOSALS[5]],
+  ];
 
   return (
-    <section id="beyond" className="bg-beige">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-28">
-        <Reveal>
-          <div className="text-center max-w-[640px] mx-auto mb-16 md:mb-20">
-            <p className="eyebrow mb-4">Beyond the Proposal</p>
-            <h2 className="display text-[42px] md:text-[54px] text-charcoal mb-5">Romantic Experiences Beyond the &ldquo;Yes&rdquo;</h2>
-            <p className="text-[16px] text-taupe leading-relaxed">
+    <section id="proposals" className="wool">
+      <Seam />
+      <div className={`${WRAP} py-20 md:py-28`}>
+        <div className="grid gap-6 lg:grid-cols-12 items-end mb-14">
+          <h2 className="lg:col-span-6 display text-[40px] md:text-[56px] text-berry">Signature proposals in Marrakech</h2>
+          <div className="lg:col-span-6 lg:pl-8">
+            <p className="text-[17px] text-muted measure">
               Desert sunsets, rooftops, poolside settings, hot air balloons, beaches, and fully custom concepts — each proposal experience thoughtfully designed to create an unforgettable moment in Marrakech.
             </p>
+            <p className="mt-3 text-[15px] text-berry font-medium">Click any moment to see it up close.</p>
           </div>
-        </Reveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {BEYOND_ITEMS.map((it, i) => (
-            <Reveal key={i} delay={`${i * 0.08}s`}>
-              <button
-                onClick={() => setSelected(it)}
-                className="card-clean h-full w-full text-left group cursor-pointer"
-              >
-                <div className="aspect-[4/5] overflow-hidden">
-                  <img
-                    src={it.img}
-                    alt={it.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-6">
-                  <h3 className="display text-[21px] mb-2 text-charcoal">{it.title}</h3>
-                  <p className="text-[13.5px] text-taupe leading-relaxed">{it.desc}</p>
-                  <span className="mt-3 inline-block text-[12.5px] text-rose font-medium">Learn more &#8594;</span>
-                </div>
-              </button>
-            </Reveal>
+        </div>
+
+        <div className="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+          {columns.map((col, ci) => (
+            <div key={ci} className={ci === 1 ? 'lg:pt-16' : ci === 2 ? 'lg:pt-6' : ''}>
+              {col.map((p) => <ProposalPanel key={p.title} p={p} onOpen={() => setSelected(p)} />)}
+            </div>
           ))}
         </div>
       </div>
@@ -469,33 +329,96 @@ function BeyondSection({ onReserve }: { onReserve: (title: string) => void }) {
   );
 }
 
-/* ─── BLOCK 6: HOW IT WORKS ─── */
-function HowItWorksSection() {
-  const steps = [
-    { n: '1', title: 'The Consultation', desc: 'We learn about your relationship and your proposal goals, and create a tailored proposal plan with all the special elements you will love.' },
-    { n: '2', title: 'The Design', desc: 'Our team gets to work planning your proposal. We send you a detailed itinerary with everything you need to know, along with helpful hints on how to ask the most important question.' },
-    { n: '3', title: 'Secure', desc: 'Your date is confirmed once a 50% non-refundable deposit is received. We do not hold dates without a deposit — the scope, timeline, and payment schedule are confirmed in writing.' },
-    { n: '4', title: 'The Proposal', desc: "On the day, we'll be busy working with the venue and every supplier to create a magical setup your partner will love. You arrive, propose, and spend the evening celebrating." },
+/* ─── 4. OUR COMMITMENT ─── */
+function CommitmentSection() {
+  const items = [
+    { title: 'Tailored Romantic Design', desc: 'Every proposal is created around your love story, personality, style, and the emotion you want to create.' },
+    { title: 'Iconic Marrakech Locations', desc: 'From Agafay Desert sunsets to private riads, rooftops, gardens, and luxury venues, we select the perfect setting for your moment.' },
+    { title: 'Discreet Planning', desc: 'We handle the setup, timing, logistics, suppliers, and surprise details so everything feels effortless and natural.' },
+    { title: 'Emotion with Elegance', desc: 'Romantic, refined, and unforgettable experiences designed with Moroccan beauty, warmth, and soul.' },
   ];
 
   return (
-    <section id="how-it-works" className="bg-lavender/40">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-28 lg:py-[124px]">
-        <Reveal>
-          <div className="max-w-[640px] mb-14 md:mb-20">
-            <p className="eyebrow mb-4">How It Works</p>
-            <h2 className="display text-[42px] md:text-[54px] text-charcoal">Unforgettable Proposal Experiences in Marrakech</h2>
-          </div>
-        </Reveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {steps.map((s, i) => (
-            <Reveal key={i} delay={`${i * 0.08}s`}>
-              <div className="card-blush px-8 py-10 h-full">
-                <div className="display text-rose text-[34px] mb-5">{s.n}</div>
-                <h3 className="display text-[22px] mb-3 text-charcoal">{s.title}</h3>
-                <p className="text-[14.5px] text-taupe leading-relaxed">{s.desc}</p>
+    <section id="commitment" className="wool-light">
+      <Seam alt />
+      <div className={`${WRAP} py-20 md:py-28 grid gap-12 lg:grid-cols-12`}>
+        <div className="lg:col-span-5">
+          <h2 className="display text-[40px] md:text-[56px] text-berry lg:sticky lg:top-[120px]">The Marrakech Proposal Promise</h2>
+        </div>
+        <ul className="lg:col-span-7 divide-y divide-band/30 border-y border-band/30">
+          {items.map((a) => (
+            <li key={a.title} className="py-8 grid grid-cols-[36px_1fr] gap-5">
+              <span className="mt-3 w-9 band band--thin" aria-hidden="true" />
+              <div>
+                <h3 className="display text-[26px] text-berry">{a.title}</h3>
+                <p className="mt-2 text-[16.5px] text-muted measure">{a.desc}</p>
               </div>
-            </Reveal>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ─── 5. HOW IT WORKS: four steps along one woven warp ─── */
+function HowItWorksSection() {
+  const steps = [
+    { title: 'The Consultation', desc: 'We learn about your relationship and your proposal goals, and create a tailored proposal plan with all the special elements you will love.' },
+    { title: 'The Design', desc: 'Our team gets to work planning your proposal. We send you a detailed itinerary with everything you need to know, along with helpful hints on how to ask the most important question.' },
+    { title: 'Secure', desc: 'Your date is confirmed once a 50% non-refundable deposit is received. We do not hold dates without a deposit — the scope, timeline, and payment schedule are confirmed in writing.' },
+    { title: 'The Proposal', desc: "On the day, we'll be busy working with the venue and every supplier to create a magical setup your partner will love. You arrive, propose, and spend the evening celebrating." },
+  ];
+
+  return (
+    <section id="how-it-works" className="wool">
+      <Seam />
+      <div className={`${WRAP} py-20 md:py-28`}>
+        <h2 className="display text-[40px] md:text-[56px] text-berry max-w-[820px]">Unforgettable Proposal Experiences in Marrakech</h2>
+        <ol className="mt-14 relative grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <span className="hidden lg:block absolute left-0 right-0 top-[22px] band band--thin" aria-hidden="true" />
+          {steps.map((s, i) => (
+            <li key={s.title} className="relative">
+              <span className="relative z-10 flex w-11 h-11 items-center justify-center rounded-full bg-card display text-[20px] text-berry shadow-[0_6px_14px_-6px_rgba(106,33,57,0.45)] ring-2 ring-sequin">
+                {i + 1}
+              </span>
+              <h3 className="display text-[25px] text-berry mt-5">{s.title}</h3>
+              <p className="mt-2 text-[16px] text-muted">{s.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ─── 6. BEYOND THE YES ─── */
+function BeyondSection() {
+  const items = [
+    { title: 'Intimate Elopements', img: elopementImg },
+    { title: 'Destination Weddings', img: destinationWeddingImg },
+  ];
+  return (
+    <section id="beyond" className="wool-light">
+      <Seam alt />
+      <div className={`${WRAP} py-20 md:py-28`}>
+        <div className="grid gap-6 lg:grid-cols-12 items-end mb-12">
+          <h2 className="lg:col-span-6 display text-[40px] md:text-[56px] text-berry">Romantic Experiences Beyond the &ldquo;Yes&rdquo;</h2>
+          <div className="lg:col-span-6 lg:pl-8">
+            <p className="text-[17px] text-muted measure">Beyond marriage proposals, we design intimate elopements, destination weddings, and other romantic celebrations throughout Marrakech and Morocco.</p>
+            <div className="mt-4">
+              <WhatsAppLink message="Hi Erica! I'd love to hear about elopements and weddings in Marrakech.">Ask Erica about a celebration</WhatsAppLink>
+            </div>
+          </div>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          {items.map((it) => (
+            <figure key={it.title} className="panel panel--hung mb-8">
+              <div className="relative">
+                <img src={it.img} alt={it.title} className="block w-full aspect-[3/2] object-cover" loading="lazy" />
+              </div>
+              <figcaption className="px-5 py-4 display text-[24px] text-berry">{it.title}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -503,32 +426,30 @@ function HowItWorksSection() {
   );
 }
 
-/* ─── BLOCK 7: CLIENT STORIES ─── */
+/* ─── 7. CLIENT STORIES: the one drenched madder field ─── */
 function TestimonialsSection() {
   const stories = [
     { quote: 'Marrakech Proposal were perfect with their communication, presentation, and design for my secret proposal to my fiancée. This was actually a dream for my fiancée to receive her proposal in Marrakech and the dream was fulfilled. I want to thank Erica, Mohamed, and the rest of the team for the perfection!', name: 'Nathaniel' },
     { quote: "I can't believe how amazing my proposal was, all thanks to Marrakech Proposal! They took care of everything, and the result was beyond what I imagined. Thank you!", name: 'Alejandro' },
     { quote: 'I wanted to do my proposal in Marrakech and I was so confused until I found Marrakech Proposal, that amazing team that helped me from A to Z. Everything went so smoothly with them — I recommend them to everyone who wants to propose in Marrakech.', name: 'Julien' },
   ];
+  const [first, ...rest] = stories;
 
   return (
-    <section id="stories" className="bg-cream">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-28">
-        <Reveal>
-          <div className="text-center mb-16">
-            <p className="eyebrow mb-4">Client Stories</p>
-            <h2 className="display text-[42px] md:text-[54px] text-charcoal">Words From Our Couples</h2>
-          </div>
-        </Reveal>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {stories.map((s, i) => (
-            <Reveal key={i} delay={`${i * 0.08}s`}>
-              <div className="card-blush px-8 py-10 h-full flex flex-col">
-                <p className="text-rose text-3xl display mb-3 leading-none">&ldquo;</p>
-                <p className="text-[15px] text-charcoal/80 leading-relaxed flex-1">{s.quote}</p>
-                <p className="mt-6 display text-[18px] text-charcoal">&mdash; {s.name}</p>
-              </div>
-            </Reveal>
+    <section id="stories" className="wool-madder text-white">
+      <Seam />
+      <div className={`${WRAP} py-20 md:py-28`}>
+        <h2 className="display text-[40px] md:text-[56px]">Words From Our Couples</h2>
+        <figure className="mt-12 max-w-[980px]">
+          <blockquote className="display text-[24px] md:text-[32px] leading-[1.35]">&ldquo;{first.quote}&rdquo;</blockquote>
+          <figcaption className="mt-5 caps text-[14px] text-white/90">{first.name}</figcaption>
+        </figure>
+        <div className="mt-14 grid gap-10 md:grid-cols-2 border-t border-white/30 pt-10">
+          {rest.map((s) => (
+            <figure key={s.name}>
+              <blockquote className="text-[17.5px] leading-relaxed">&ldquo;{s.quote}&rdquo;</blockquote>
+              <figcaption className="mt-4 caps text-[13px] text-white/90">{s.name}</figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -536,9 +457,9 @@ function TestimonialsSection() {
   );
 }
 
-/* ─── BLOCK 8: FAQ ─── */
+/* ─── 8. FAQ ─── */
 function FAQSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
     { q: 'How far in advance should we book?', a: "We recommend reaching out at least 4–6 weeks before your planned proposal date, though we understand love doesn't always wait — get in touch and we'll do our best to accommodate shorter timelines." },
@@ -550,82 +471,67 @@ function FAQSection() {
   ];
 
   return (
-    <section id="faq" className="bg-cream">
-      <div className="max-w-[900px] mx-auto px-6 sm:px-9 md:px-12 py-24 md:py-28">
-        <Reveal>
-          <div className="text-center mb-12">
-            <p className="eyebrow mb-4">Frequently Asked Questions</p>
-            <h2 className="display text-[42px] md:text-[54px] text-charcoal">Common Inquiries</h2>
+    <section id="faq" className="wool-light">
+      <Seam alt />
+      <div className={`${WRAP} py-20 md:py-28 grid gap-12 lg:grid-cols-12`}>
+        <div className="lg:col-span-4">
+          <h2 className="display text-[40px] md:text-[56px] text-berry">Common Inquiries</h2>
+          <p className="mt-6 text-[16px] text-muted">Didn&rsquo;t find your answer?</p>
+          <div className="mt-2">
+            <WhatsAppLink message="Hi Erica! I have a question about planning a proposal in Marrakech.">Message on WhatsApp</WhatsAppLink>
           </div>
-        </Reveal>
-
-        <div className="faq-grid">
-          {faqs.map((faq, i) => (
-            <Reveal key={i} delay={`${i * 0.05}s`}>
-              <div className="border border-blush/30 rounded-2xl bg-white overflow-hidden">
-                <button
-                  onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                  className="w-full px-6 md:px-8 py-5 flex items-center justify-between text-left transition-colors duration-300 hover:bg-lightblush/60"
-                >
-                  <span className="display text-[18px] md:text-[20px] text-charcoal pr-4">{faq.q}</span>
-                  <span className={`flex-shrink-0 w-6 h-6 flex items-center justify-center transition-transform duration-300 ${openIndex === i ? 'rotate-180' : ''}`}>
-                    <svg className="w-4 h-4 text-rose" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <div className={`overflow-hidden transition-all duration-500 ${openIndex === i ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
-                  <div className="px-6 md:px-8 pb-6 text-[15px] text-taupe leading-relaxed">
-                    {faq.a}
-                  </div>
+        </div>
+        <div className="lg:col-span-8 border-t border-band/40">
+          {faqs.map((faq, i) => {
+            const open = openIndex === i;
+            return (
+              <div key={faq.q} className="border-b border-band/40">
+                <h3>
+                  <button
+                    onClick={() => setOpenIndex(open ? null : i)}
+                    aria-expanded={open}
+                    aria-controls={`faq-${i}`}
+                    className="w-full py-6 flex items-center justify-between gap-6 text-left"
+                  >
+                    <span className="display text-[21px] md:text-[23px] text-berry">{faq.q}</span>
+                    <span className={`flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center bg-card text-berry transition-transform duration-300 ${open ? 'rotate-45' : ''}`} aria-hidden="true">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeWidth={2} d="M12 5v14M5 12h14" /></svg>
+                    </span>
+                  </button>
+                </h3>
+                <div id={`faq-${i}`} role="region" hidden={!open} className="pb-7 pr-14 text-[16.5px] text-muted measure">
+                  {faq.a}
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-col items-center gap-3">
-          <p className="text-[13.5px] text-taupe">Didn&rsquo;t find your answer?</p>
-          <SectionWhatsAppButton message="Hi Erica! I have a question about planning a proposal in Marrakech." />
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-/* ─── BLOCK 9: FINAL CTA ─── */
+/* ─── 9. FINAL CALL: the action gets its own framed panel ─── */
 function CTASection({ prefillMessage }: { prefillMessage?: string }) {
   return (
-    <section id="contact" className="bg-lightblush">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-24 md:py-32">
-        <div className="grid grid-cols-12 gap-y-14 lg:gap-x-16 items-center">
-          <Reveal className="col-span-12 lg:col-span-6">
-            <p className="eyebrow mb-5">Ready to Plan Your Proposal?</p>
-            <h2 className="display text-[40px] md:text-[52px] leading-[1.1] text-charcoal">
-              Let&rsquo;s Create an Unforgettable &ldquo;Yes&rdquo; Together
-            </h2>
-            <p className="mt-6 max-w-[480px] text-[16px] text-taupe leading-relaxed">
+    <section id="contact" className="wool">
+      <Seam />
+      <div className={`${WRAP} py-20 md:py-28`}>
+        <div className="panel panel-top panel--hung mb-8 grid lg:grid-cols-2">
+          <div className="p-8 md:p-12 lg:p-14 wool-light">
+            <h2 className="display text-[38px] md:text-[50px] text-berry">Let&rsquo;s Create an Unforgettable &ldquo;Yes&rdquo; Together</h2>
+            <p className="mt-6 text-[17px] text-muted measure">
               Whether it&rsquo;s a desert sunset proposal in Agafay, a private rooftop moment above the medina, or a fully custom surprise, share your vision with us — we&rsquo;ll bring every detail to life in Marrakech.
             </p>
-            <div className="mt-10">
-              <a
-                href={waLink("Hi Erica! We'd love to start planning our proposal in Marrakech.")}
-                target="_blank"
-                rel="noopener"
-                className="btn-primary"
-              >
-                Message Erica on WhatsApp <span aria-hidden="true">&#8594;</span>
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal className="col-span-12 lg:col-span-6" delay="0.1s">
-            <div className="card-clean bg-white p-7 md:p-9">
-              <p className="eyebrow text-rose mb-2">Start Planning</p>
-              <h3 className="display text-[26px] text-charcoal mb-6">Request a Reservation</h3>
-              <ReservationForm variant="light" prefillMessage={prefillMessage} />
-            </div>
-          </Reveal>
+            <a href={waLink("Hi Erica! We'd love to start planning our proposal in Marrakech.")} target="_blank" rel="noopener" className="btn-primary mt-9">
+              <WhatsAppIcon className="w-5 h-5" />
+              Message Erica on WhatsApp
+            </a>
+          </div>
+          <div className="p-8 md:p-12 lg:p-14">
+            <h3 className="display text-[28px] text-berry mb-6">Request a Reservation</h3>
+            <ReservationForm prefillMessage={prefillMessage} />
+          </div>
         </div>
       </div>
     </section>
@@ -635,42 +541,57 @@ function CTASection({ prefillMessage }: { prefillMessage?: string }) {
 /* ─── FOOTER ─── */
 function Footer() {
   return (
-    <footer id="footer" className="bg-charcoal">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-9 md:px-12 lg:px-[72px] py-14 md:py-16">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-12">
-          <div>
-            <div className="display text-[24px] text-white mb-2">Marrakech Proposal</div>
-            <p className="eyebrow text-white/50 mb-4">Morocco</p>
-            <p className="text-[13.5px] text-white/60 leading-relaxed max-w-[380px]">
-              Luxury proposal &amp; romantic event planning in Marrakech, Morocco. We create bespoke marriage proposals, intimate celebrations, and unforgettable experiences with elegance and intention.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-x-10 gap-y-4 text-[12.5px] text-white/60">
-            <a href={waLink()} target="_blank" rel="noopener" className="hover:text-blush transition-colors">WhatsApp</a>
-            <a href="#" className="hover:text-blush transition-colors">Instagram</a>
-            <a href="#" className="hover:text-blush transition-colors">Privacy</a>
-            <a href="#" className="hover:text-blush transition-colors">Terms</a>
-          </div>
-          <div className="text-[12px] text-white/40">
-            &copy; {new Date().getFullYear()} Marrakech Proposal.<br />Romance, Elevated.
-          </div>
+    <footer id="footer" className="wool-light">
+      <Seam />
+      <div className={`${WRAP} py-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10`}>
+        <div>
+          <div className="caps text-[18px] text-berry">Marrakech Proposal</div>
+          <p className="mt-1 text-[13px] text-muted">Morocco</p>
+          <p className="mt-4 text-[14.5px] text-muted max-w-[420px]">
+            Luxury proposal &amp; romantic event planning in Marrakech, Morocco. We create bespoke marriage proposals, intimate celebrations, and unforgettable experiences with elegance and intention.
+          </p>
+        </div>
+        <nav className="flex flex-wrap gap-x-8 gap-y-3 text-[14px]" aria-label="Footer">
+          <a href={waLink()} target="_blank" rel="noopener" className="link-thread">WhatsApp</a>
+          <a href="#" className="link-thread">Instagram</a>
+          <a href="#" className="link-thread">Privacy</a>
+          <a href="#" className="link-thread">Terms</a>
+        </nav>
+        <div className="text-[13px] text-muted">
+          &copy; {new Date().getFullYear()} Marrakech Proposal.<br />Romance, Elevated.
         </div>
       </div>
     </footer>
   );
 }
 
+/* ─── WhatsApp, always within reach ─── */
+function WhatsAppSticky() {
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting));
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <a
+      href={waLink(START_MESSAGE)}
+      target="_blank"
+      rel="noopener"
+      className={`fixed bottom-5 right-5 z-[50] w-14 h-14 ${pastHero ? 'flex' : 'hidden lg:flex'} bg-plum text-white rounded-full items-center justify-center shadow-[0_12px_28px_-10px_rgba(106,33,57,0.7)] ring-4 ring-sequin hover:bg-berry transition-colors`}
+      aria-label="Message Erica on WhatsApp"
+    >
+      <WhatsAppIcon className="w-7 h-7" />
+    </a>
+  );
+}
+
 /* ─── APP ─── */
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [interestedIn, setInterestedIn] = useState<string | undefined>();
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleReserve = (title: string) => {
     setInterestedIn(`I'm interested in: ${title}. `);
@@ -679,16 +600,16 @@ export default function App() {
 
   return (
     <>
-      <Header scrolled={scrolled} onMobileOpen={() => setMobileOpen(true)} />
+      <Header onMobileOpen={() => setMobileOpen(true)} />
       <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
 
       <main>
         <HeroSection />
         <AboutSection />
+        <ProposalsSection onReserve={handleReserve} />
         <CommitmentSection />
-        <BeyondSection onReserve={handleReserve} />
         <HowItWorksSection />
-        <FeaturedWorkSection />
+        <BeyondSection />
         <TestimonialsSection />
         <FAQSection />
         <CTASection prefillMessage={interestedIn} />

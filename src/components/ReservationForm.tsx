@@ -3,7 +3,6 @@ import PhoneInput, { isValidPhoneNumber, type Value as PhoneValue, type Country 
 import { waLink } from '../lib/whatsapp';
 
 type ReservationFormProps = {
-  variant?: 'dark' | 'light';
   prefillMessage?: string;
 };
 
@@ -28,8 +27,7 @@ function detectVisitorCountry(): Promise<Country> {
   return countryLookup;
 }
 
-export default function ReservationForm({ variant = 'light', prefillMessage }: ReservationFormProps) {
-  const dark = variant === 'dark';
+export default function ReservationForm({ prefillMessage }: ReservationFormProps) {
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -97,16 +95,16 @@ export default function ReservationForm({ variant = 'light', prefillMessage }: R
     }
   }
 
-  const labelCls = `field-label ${dark ? 'text-white/70' : 'text-taupe'}`;
-  const inputCls = (hasError: boolean) => `field-input ${dark ? 'field-input--dark' : ''} ${hasError ? 'field-error' : ''}`;
-  const textareaCls = (hasError: boolean) => `field-textarea ${dark ? 'field-textarea--dark' : ''} ${hasError ? 'field-error' : ''}`;
-  const phoneWrapperCls = `${dark ? 'PhoneInput--dark' : ''} ${errors.phone ? 'PhoneInput--error' : ''}`;
+  const labelCls = 'field-label';
+  const inputCls = (hasError: boolean) => `field-input ${hasError ? 'field-error' : ''}`;
+  const textareaCls = (hasError: boolean) => `field-textarea ${hasError ? 'field-error' : ''}`;
+  const phoneWrapperCls = errors.phone ? 'PhoneInput--error' : '';
 
   if (status === 'success') {
     return (
-      <div className={`rounded-2xl px-6 py-8 text-center ${dark ? 'bg-white/10 border border-white/20' : 'bg-mint/40 border border-sage/40'}`}>
-        <p className={`display text-[22px] mb-2 ${dark ? 'text-white' : 'text-charcoal'}`}>Thank you!</p>
-        <p className={`text-[14px] ${dark ? 'text-white/80' : 'text-taupe'}`}>Your message is on its way — redirecting you now.</p>
+      <div role="status" className="px-6 py-8 text-center bg-woollight border border-band/40">
+        <p className="display text-[22px] mb-2 text-berry">Thank you!</p>
+        <p className="text-[14px] text-muted">Your message is on its way — redirecting you now.</p>
       </div>
     );
   }
@@ -187,9 +185,9 @@ export default function ReservationForm({ variant = 'light', prefillMessage }: R
       </button>
 
       {status === 'error' && (
-        <div className={`text-[13px] rounded-xl px-4 py-3 ${dark ? 'bg-white/10 text-white/85' : 'bg-lightblush text-charcoal'}`}>
+        <div role="alert" className="text-[14px] px-4 py-3 bg-woollight text-berry border border-band/40">
           <p>{errorMessage}</p>
-          <a href={waLink("Hi Erica! I tried to send a reservation request from your site but it didn't go through.")} target="_blank" rel="noopener" className={`inline-block mt-2 underline ${dark ? 'text-blush' : 'text-rose'}`}>
+          <a href={waLink("Hi Erica! I tried to send a reservation request from your site but it didn't go through.")} target="_blank" rel="noopener" className="link-thread inline-block mt-2">
             Message us on WhatsApp instead
           </a>
         </div>

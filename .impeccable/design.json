@@ -1,0 +1,466 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T11:42:56.004Z",
+  "title": "Design System: Marrakech Proposal",
+  "extensions": {
+    "colorMeta": {
+      "wool": {
+        "role": "neutral",
+        "displayName": "Blush Wool",
+        "canonical": "#F2C9CF",
+        "tonalRamp": [
+          "#34181C",
+          "#6B1A26",
+          "#982536",
+          "#C52F45",
+          "#D75B6D",
+          "#E38C99",
+          "#EFBDC5",
+          "#F7EEEF"
+        ]
+      },
+      "wool-light": {
+        "role": "neutral",
+        "displayName": "Pale Wool",
+        "canonical": "#FAE6E9",
+        "tonalRamp": [
+          "#36171C",
+          "#6F1623",
+          "#9D1F32",
+          "#CC2941",
+          "#DD5569",
+          "#E78896",
+          "#F1BBC3",
+          "#F7EDEF"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "canonical": "#FFF7F8",
+        "tonalRamp": [
+          "#3D0F15",
+          "#850011",
+          "#BD0018",
+          "#F5001F",
+          "#FF334C",
+          "#FF7082",
+          "#FFADB8",
+          "#FAEBED"
+        ]
+      },
+      "band": {
+        "role": "secondary",
+        "displayName": "Rose Band",
+        "canonical": "#C96A80",
+        "tonalRamp": [
+          "#311C20",
+          "#612332",
+          "#8B3247",
+          "#B4415C",
+          "#C9697F",
+          "#D996A6",
+          "#E9C3CC",
+          "#F6EFF0"
+        ]
+      },
+      "madder": {
+        "role": "secondary",
+        "displayName": "Madder",
+        "canonical": "#B04E68",
+        "tonalRamp": [
+          "#2F1D22",
+          "#5C2936",
+          "#833A4D",
+          "#AA4B64",
+          "#C07287",
+          "#D39CAB",
+          "#E6C6CF",
+          "#F5EFF1"
+        ]
+      },
+      "berry": {
+        "role": "primary",
+        "displayName": "Berry Ink",
+        "canonical": "#6A2139",
+        "tonalRamp": [
+          "#321A22",
+          "#651F36",
+          "#902D4D",
+          "#BB3A64",
+          "#CF6387",
+          "#DD92AB",
+          "#ECC1CF",
+          "#F6EEF1"
+        ]
+      },
+      "plum": {
+        "role": "primary",
+        "displayName": "Plum Pill",
+        "canonical": "#7A2E45",
+        "tonalRamp": [
+          "#311C22",
+          "#602436",
+          "#89344E",
+          "#B24365",
+          "#C76B87",
+          "#D897AB",
+          "#E9C4CF",
+          "#F6EFF1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Berry",
+        "canonical": "#8A3A54",
+        "tonalRamp": [
+          "#301D23",
+          "#5D2739",
+          "#853851",
+          "#AC4869",
+          "#C36F8A",
+          "#D59AAD",
+          "#E7C6D0",
+          "#F5EFF1"
+        ]
+      },
+      "sequin": {
+        "role": "tertiary",
+        "displayName": "Sequin Silver",
+        "canonical": "#E9E4E6",
+        "tonalRamp": [
+          "#292426",
+          "#493C41",
+          "#68555C",
+          "#876E78",
+          "#A38F97",
+          "#BFB0B6",
+          "#DAD2D5",
+          "#F3F1F2"
+        ]
+      },
+      "pick-pale": {
+        "role": "secondary",
+        "displayName": "Pale Pick",
+        "canonical": "#F7DDE1",
+        "tonalRamp": [
+          "#34181C",
+          "#6B1926",
+          "#992436",
+          "#C62F46",
+          "#D85A6D",
+          "#E48B99",
+          "#EFBDC5",
+          "#F7EEEF"
+        ]
+      },
+      "pick-rose": {
+        "role": "secondary",
+        "displayName": "Rose Pick",
+        "canonical": "#E7A4B3",
+        "tonalRamp": [
+          "#34191F",
+          "#691C2D",
+          "#952740",
+          "#C23353",
+          "#D45E78",
+          "#E18EA1",
+          "#EEBEC9",
+          "#F7EEF0"
+        ]
+      },
+      "error": {
+        "role": "error",
+        "displayName": "Error",
+        "canonical": "#B3263F",
+        "tonalRamp": [
+          "#35171D",
+          "#6D1726",
+          "#9C2137",
+          "#CA2B47",
+          "#DB576E",
+          "#E6899A",
+          "#F1BCC5",
+          "#F7EDEF"
+        ]
+      },
+      "error-text": {
+        "role": "error",
+        "displayName": "Error Text",
+        "canonical": "#A3203A",
+        "tonalRamp": [
+          "#36171D",
+          "#6F1627",
+          "#9E1F38",
+          "#CD2849",
+          "#DE5470",
+          "#E8889B",
+          "#F2BBC6",
+          "#F7EDEF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, 40/52/60px by breakpoint."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, 40px rising to 52-56px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel, step, FAQ and form titles, 21-28px."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "The lead testimonial only."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy at 15-18px within 62ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels in Muted Berry."
+      },
+      "caps": {
+        "displayName": "Caps",
+        "purpose": "Wordmark and testimonial names only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "hung-panel",
+        "value": "0 18px 40px -18px rgba(106,33,57,0.35)",
+        "purpose": "Every .panel."
+      },
+      {
+        "name": "pill",
+        "value": "0 10px 22px -10px rgba(106,33,57,0.55)",
+        "purpose": "Primary buttons at rest."
+      },
+      {
+        "name": "pill-hover",
+        "value": "0 14px 26px -12px rgba(106,33,57,0.6)",
+        "purpose": "Primary buttons on hover."
+      },
+      {
+        "name": "header",
+        "value": "0 8px 20px -16px rgba(106,33,57,0.5)",
+        "purpose": "Sticky header."
+      },
+      {
+        "name": "step-bead",
+        "value": "0 6px 14px -6px rgba(106,33,57,0.45)",
+        "purpose": "Numbered process beads."
+      },
+      {
+        "name": "floating-action",
+        "value": "0 12px 28px -10px rgba(106,33,57,0.7)",
+        "purpose": "Floating WhatsApp button."
+      },
+      {
+        "name": "dialog",
+        "value": "0 30px 60px -20px rgba(106,33,57,0.6)",
+        "purpose": "Experience modal."
+      },
+      {
+        "name": "field-focus",
+        "value": "0 0 0 3px rgba(176,78,104,0.18)",
+        "purpose": "Focused input halo."
+      },
+      {
+        "name": "field-error",
+        "value": "0 0 0 3px rgba(179,38,63,0.15)",
+        "purpose": "Invalid input halo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for authored motion and pill lift."
+      },
+      {
+        "name": "weave-in",
+        "value": "clip-path inset(0 100% 0 0) to inset(0) over 1.1s; sequin row +0.15s",
+        "purpose": "Hero seam weaves in left to right, once."
+      },
+      {
+        "name": "hang-in",
+        "value": "opacity 0, translateY(-14px) to rest over 0.9s, delay 0.35s",
+        "purpose": "Hero photo panel hangs into place."
+      },
+      {
+        "name": "fringe-sway",
+        "value": "skewX 0 / 4deg / -2deg / 0 over 1.6s, delay 0.9s",
+        "purpose": "Hero fringe sways once after hanging."
+      },
+      {
+        "name": "ui-transition",
+        "value": "0.2-0.25s ease",
+        "purpose": "Hover and focus colour, border and shadow changes."
+      },
+      {
+        "name": "dialog-spring",
+        "value": "spring stiffness 260, damping 24; from scale 0.94, y 20px",
+        "purpose": "Experience modal entry."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "weave-in, hang-in and fringe-sway removed; smooth scroll off; transitions 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Plum pill reserved for sending the request, reserving an experience, and opening WhatsApp.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z\"/></svg>Message Erica on WhatsApp</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;background:#7A2E45;color:#fff;padding:15px 30px;border-radius:999px;font-family:Figtree,-apple-system,sans-serif;font-size:0.98rem;font-weight:600;box-shadow:0 10px 22px -10px rgba(106,33,57,0.55);transition:background-color .25s ease,transform .25s cubic-bezier(0.16,1,0.3,1),box-shadow .25s ease;cursor:pointer}.ds-btn-primary:hover{background:#6A2139;transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(106,33,57,0.6)}.ds-btn-primary:active{transform:translateY(0)}.ds-btn-primary:focus-visible{outline:2px solid #6A2139;outline-offset:3px}.ds-btn-primary:disabled{opacity:.6;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Pill",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined berry pill, only beside a primary pill.",
+      "html": "<button class=\"ds-btn-secondary\">Message on WhatsApp</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:transparent;color:#6A2139;padding:14px 26px;border:1px solid rgba(106,33,57,0.35);border-radius:999px;font-family:Figtree,-apple-system,sans-serif;font-size:0.95rem;font-weight:500;transition:background-color .25s ease,border-color .25s ease;cursor:pointer}.ds-btn-secondary:hover{background:rgba(255,255,255,0.5);border-color:#6A2139}.ds-btn-secondary:active{background:rgba(255,255,255,0.7)}.ds-btn-secondary:focus-visible{outline:2px solid #6A2139;outline-offset:3px}"
+    },
+    {
+      "name": "Thread Link",
+      "kind": "custom",
+      "refersTo": "link-thread",
+      "description": "Every secondary action: berry text with a rose underline thread.",
+      "html": "<a class=\"ds-link-thread\" href=\"#\">See Featured Work</a>",
+      "css": ".ds-link-thread{color:#6A2139;font-family:Figtree,-apple-system,sans-serif;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:#C96A80;text-decoration-thickness:2px;text-underline-offset:0.22em;transition:text-decoration-color .2s ease}.ds-link-thread:hover{text-decoration-color:#6A2139}.ds-link-thread:active{color:#7A2E45}.ds-link-thread:focus-visible{outline:2px solid #6A2139;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Seam",
+      "kind": "custom",
+      "refersTo": "band",
+      "description": "Woven band plus exactly one sequin row, opening every section.",
+      "html": "<div class=\"ds-seam\"><div class=\"ds-band\"></div><div class=\"ds-sequins\"></div></div><div class=\"ds-seam\"><div class=\"ds-band ds-band--alt\"></div><div class=\"ds-sequins\"></div></div>",
+      "css": ".ds-seam{background:#F2C9CF;margin-bottom:12px}.ds-band{height:22px;background:repeating-linear-gradient(90deg, #C96A80 0 10px, #F7DDE1 10px 13px, #C96A80 13px 22px, #E7A4B3 22px 24px)}.ds-band--alt{height:30px;background:repeating-linear-gradient(90deg,#B04E68 0 18px,#F7DDE1 18px 20px,#C96A80 20px 23px,#F7DDE1 23px 25px,#B04E68 25px 34px,#E7A4B3 34px 36px)}.ds-sequins{height:20px;background:radial-gradient(circle at 42% 40%, #FFFFFF 0 1.6px, #F6F2F4 2.2px, #E9E4E6 3.6px, #CFC6CB 4.6px, transparent 5.1px) 0 50% / 20px 20px repeat-x}"
+    },
+    {
+      "name": "Hung Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Square card panel with berry shadow, optional woven top and fringe below.",
+      "html": "<div class=\"ds-stage\"><figure class=\"ds-panel ds-panel--top ds-panel--hung\"><div class=\"ds-panel__img\"></div><figcaption class=\"ds-panel__title\">Desert Proposal</figcaption></figure></div>",
+      "css": ".ds-stage{background:#F2C9CF;padding:24px 24px 56px}.ds-panel{position:relative;margin:0;background:#FFF7F8;box-shadow:0 18px 40px -18px rgba(106,33,57,0.35)}.ds-panel--top::before{content:'';position:absolute;left:0;right:0;top:0;height:12px;background:repeating-linear-gradient(90deg, #C96A80 0 10px, #F7DDE1 10px 13px, #C96A80 13px 22px, #E7A4B3 22px 24px)}.ds-panel--hung::after{content:'';position:absolute;left:6px;right:6px;top:100%;height:30px;background:repeating-linear-gradient(90deg,#C96A80 0 3px,transparent 3px 8px);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}.ds-panel__img{aspect-ratio:3/2;background:linear-gradient(160deg,#E7A4B3,#B04E68)}.ds-panel__title{padding:16px 20px 20px;font-family:Marcellus,Georgia,serif;font-size:24px;color:#6A2139;line-height:1.08}"
+    },
+    {
+      "name": "Sequin Caption",
+      "kind": "chip",
+      "refersTo": "caption",
+      "description": "Card pill with a sequin dot naming the place and the light on a photo.",
+      "html": "<span class=\"ds-caption\"><span class=\"ds-caption__dot\"></span>Agafay Desert · at sunset</span>",
+      "css": ".ds-caption{display:inline-flex;align-items:center;gap:8px;background:#FFF7F8;color:#6A2139;font-family:Figtree,-apple-system,sans-serif;font-size:13px;line-height:1;padding:8px 14px;border-radius:999px}.ds-caption__dot{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 42% 40%,#FFFFFF 0 1.4px,#E9E4E6 3px,#BFB3B9 4.5px)}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "White field with madder border, madder focus halo, error state.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-n\">Full Name</label><input id=\"ds-n\" class=\"ds-field-input\" placeholder=\"Your full name\"></div><div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-e\">Email</label><input id=\"ds-e\" class=\"ds-field-input ds-field-error\" value=\"name@\"><p class=\"ds-field-error-text\">Please enter a valid email address.</p></div>",
+      "css": ".ds-field{margin-bottom:20px}.ds-field-label{display:block;font-family:Figtree,-apple-system,sans-serif;font-size:0.8rem;font-weight:600;color:#8A3A54;margin-bottom:6px}.ds-field-input{box-sizing:border-box;width:100%;background:#fff;border:1px solid rgba(176,78,104,0.35);border-radius:10px;padding:12px 14px;font-family:Figtree,-apple-system,sans-serif;font-size:1rem;color:#6A2139;outline:none;transition:border-color .2s ease,box-shadow .2s ease}.ds-field-input::placeholder{color:#8A3A54}.ds-field-input:hover{border-color:rgba(176,78,104,0.55)}.ds-field-input:focus,.ds-field-input:focus-visible{border-color:#B04E68;box-shadow:0 0 0 3px rgba(176,78,104,0.18)}.ds-field-error{border-color:#B3263F;box-shadow:0 0 0 3px rgba(179,38,63,0.15)}.ds-field-error-text{margin:6px 0 0;font-family:Figtree,-apple-system,sans-serif;font-size:0.8rem;color:#A3203A}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "band-thin",
+      "description": "Sticky wool header: thin band, caps wordmark, rose-underline links, WhatsApp pill.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-band-thin\"></div><div class=\"ds-header__bar\"><a class=\"ds-wordmark\" href=\"#\">Marrakech Proposal<span>Luxury proposal planning in Marrakech</span></a><nav class=\"ds-nav\"><a href=\"#\">About</a><a href=\"#\">Proposals</a><a href=\"#\">FAQ</a></nav><a class=\"ds-pill-sm\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z\"/></svg>WhatsApp Erica</a></div></header>",
+      "css": ".ds-header{background:#F2C9CF;box-shadow:0 8px 20px -16px rgba(106,33,57,0.5)}.ds-band-thin{height:10px;background:repeating-linear-gradient(90deg, #C96A80 0 10px, #F7DDE1 10px 13px, #C96A80 13px 22px, #E7A4B3 22px 24px)}.ds-header__bar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 32px}.ds-wordmark{display:flex;flex-direction:column;font-family:Marcellus,Georgia,serif;text-transform:uppercase;letter-spacing:0.14em;font-size:17px;color:#6A2139;text-decoration:none;line-height:1}.ds-wordmark span{font-family:Figtree,sans-serif;text-transform:none;letter-spacing:0;font-size:12px;color:#8A3A54;margin-top:6px}.ds-nav{display:flex;gap:28px;font-family:Figtree,sans-serif;font-size:14.5px}.ds-nav a{color:#6A2139;text-decoration:none;text-underline-offset:0.22em}.ds-nav a:hover{text-decoration:underline;text-decoration-color:#C96A80;text-decoration-thickness:2px}.ds-nav a:focus-visible,.ds-pill-sm:focus-visible{outline:2px solid #6A2139;outline-offset:3px;border-radius:6px}.ds-pill-sm{display:inline-flex;align-items:center;gap:10px;background:#7A2E45;color:#fff;padding:10px 20px;border-radius:999px;font-family:Figtree,sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 10px 22px -10px rgba(106,33,57,0.55);transition:background-color .25s ease,transform .25s cubic-bezier(0.16,1,0.3,1)}.ds-pill-sm:hover{background:#6A2139;transform:translateY(-1px)}.ds-pill-sm:active{transform:translateY(0)}"
+    },
+    {
+      "name": "Process Step",
+      "kind": "custom",
+      "refersTo": "band-thin",
+      "description": "Card bead with Marcellus numeral, sequin ring, strung on a thin band.",
+      "html": "<div class=\"ds-steps\"><span class=\"ds-steps__warp\"></span><div class=\"ds-step\"><span class=\"ds-step__bead\">1</span><h3 class=\"ds-step__title\">The Consultation</h3></div><div class=\"ds-step\"><span class=\"ds-step__bead\">2</span><h3 class=\"ds-step__title\">The Design</h3></div></div>",
+      "css": ".ds-steps{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px;background:#F2C9CF;padding:16px}.ds-steps__warp{position:absolute;left:0;right:0;top:38px;height:10px;background:repeating-linear-gradient(90deg, #C96A80 0 10px, #F7DDE1 10px 13px, #C96A80 13px 22px, #E7A4B3 22px 24px)}.ds-step{position:relative}.ds-step__bead{position:relative;z-index:1;display:flex;width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:#FFF7F8;font-family:Marcellus,Georgia,serif;font-size:20px;color:#6A2139;box-shadow:0 0 0 2px #E9E4E6,0 6px 14px -6px rgba(106,33,57,0.45)}.ds-step__title{margin:20px 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:25px;color:#6A2139;line-height:1.08}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Handira",
+    "overview": "The page is built as a handira, the woven Berber wedding blanket. Every ground is wool, with a fine weft and warp drawn in repeating gradients rather than a flat fill. Sections are joined by woven rose-madder bands, each followed by a single row of sewn silver sequins. Photographs are hung on the cloth as panels: a pale card with a soft berry shadow, sometimes a woven strip along the top edge, and fringe falling from the bottom. Type is set in berry ink. Marcellus roman capitals carry the ceremony and Figtree carries the reading.\n\nThe whole system stays in one warm pink family, from blush wool up to deep berry, and never goes dark or moody. The only saturated field is a single madder section for the couples' testimonials. Motion is used once: the top band weaves in from left to right and the hero photo hangs down into place, with its fringe swaying once. Everything else holds still.\n\nThe build rejects the usual pattern for this category, a darkened full-bleed photo with a white serif headline and a frosted form card. Here the photo hangs on the cloth beside a working form, and nothing sits on top of the photograph except a small sequin caption.",
+    "keyCharacteristics": [
+      "Woven wool grounds (`.wool`, `.wool-light`, `.wool-madder`), never flat fills",
+      "A woven band plus one sequin row as the seam between every section",
+      "Square hung panels with fringe below and an optional woven top edge",
+      "Marcellus display at weight 400, Figtree body, berry ink throughout",
+      "Berry pills only for the two real actions: sending the request and opening WhatsApp"
+    ],
+    "rules": [
+      {
+        "name": "The One Tone Rule",
+        "body": "Every surface is a wool, a card or madder; no greys, no dark grounds, no second hue family.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Madder Field Rule",
+        "body": "`.wool-madder` grounds exactly one section (the testimonials), with white type on it. Every other section alternates `.wool` and `.wool-light`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Roman Capital Rule",
+        "body": "Marcellus is never bolded and never italicised. Hierarchy comes from size alone.",
+        "section": "typography"
+      },
+      {
+        "name": "The Berry Shadow Rule",
+        "body": "Every shadow is tinted with berry (rgba 106,33,57), and sits low with a negative spread.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** ground every section in `.wool` or `.wool-light`, alternating, and open it with a band and one sequin row.",
+      "**Do** hang photographs as square `.panel` cards with the berry shadow (`0 18px 40px -18px rgba(106,33,57,0.35)`), with fringe and room below for it.",
+      "**Do** set headings in Marcellus 400 in Berry Ink (#6A2139), and reading copy in Figtree at 15 to 18px within 62ch.",
+      "**Do** keep the form and WhatsApp as equal primary actions, both as Plum pills (#7A2E45, 999px).",
+      "**Do** draw secondary actions as thread links with a 2px Rose Band (#C96A80) underline.",
+      "**Do** caption photos with the sequin-dot Card pill, naming the place and the light."
+    ],
+    "donts": [
+      "**Don't** use flat fills, grey or dark grounds, or any hue outside the blush-to-berry family.",
+      "**Don't** put more than one sequin row under a band, or use sequins and band picks anywhere else.",
+      "**Don't** use `.wool-madder` for more than the one testimonials section.",
+      "**Don't** darken a photo and lay a headline over it. Only the small caption may sit on an image.",
+      "**Don't** use primary pills for anything but sending the request, reserving an experience, or opening WhatsApp.",
+      "**Don't** bold or italicise Marcellus, or use caps for anything but the wordmark and testimonial names.",
+      "**Don't** use grey or hard-offset shadows. Every shadow is berry-tinted, soft and low.",
+      "**Don't** add animation beyond the hero weave and hang."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "9bf41fd1ce2721f1c02a890698fbb0944275bc8d625a3659062b92ede9c12986"
+  }
+}
